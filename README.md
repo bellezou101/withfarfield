@@ -10,9 +10,9 @@ Everything the pages need is inside the files, apart from the favicon and share 
 4. Optional clean-up: in the repo's `assets` folder, the old photos, fonts, and screenshots are no longer used and can be deleted.
 
 ## Look and feel
-- Backgrounds: ink (#06080C), electric blue (#2A50E6), and chalk (#EDEFF4). Change them in the `:root` block at the top of the CSS.
+- Colors: beige page (#F4F3EF), black text (#0B0E14), secondary text (#4B5362), cards (#FBFAF7 with a #DAD8D0 border), one small blue accent (#2A4BD0). They live in `assets/beige.css`, which each page loads after its own styles. The logo on beige is `lockup_light.png`.
 - Fonts: titles in Newsreader, body in Inter, small labels in IBM Plex Mono, all loaded from Google Fonts.
-- The field of marks in the hero and the closing band is drawn in the page script. It bends around the pointer, ripples on click,
+- The field of marks in the hero and the closing band is drawn in the page script, in blue on beige. The dot in the closing band opens a short note about the name (`assets/popup.js`). It bends around the pointer, ripples on click,
   pauses off screen, and is switched off for visitors who ask their device to reduce motion.
 
 ## Booking
