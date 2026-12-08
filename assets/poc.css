@@ -73,3 +73,6 @@ main > section + section,.sec+.sec,.hero+.sec,.p-hero+.sec,footer{border-top:1px
 /* numbers on cards and steps: quiet grey, so the headings carry the emphasis */
 .hc .n,.step .num,.vrow .n,.role .k,.pcap .n{color:var(--muted)}
 .hc::before{background:var(--line)}
+
+/* "Why we started Farfield": the heading and its points scroll with the page instead of staying pinned */
+.team-l,.team-grid h2{position:static}
