@@ -5,15 +5,20 @@ Everything the pages need is inside the files, apart from the favicon and share 
 
 ## Update the live site
 1. In your GitHub repo, click Add file > Upload files.
-2. Drag in `index.html`, `product.html`, `team.html`, and the `assets` folder. Leave `CNAME` alone.
+2. Drag in `index.html`, `product.html`, `team.html`, and the `assets` folder (including `assets/fonts`). Leave `CNAME` alone.
 3. Commit. Wait a minute, then hard refresh withfarfield.com (Cmd+Shift+R).
 4. Optional clean-up: in the repo's `assets` folder, the old photos, fonts, and screenshots are no longer used and can be deleted.
 
 ## Look and feel
-- Colors: beige page (#F4F3EF), black text (#0B0E14), secondary text (#4B5362), cards (#FBFAF7 with a #DAD8D0 border), one small blue accent (#2A4BD0). They live in `assets/beige.css`, which each page loads after its own styles. The logo on beige is `lockup_light.png`.
-- Fonts: titles in Newsreader, body in Inter, small labels in IBM Plex Mono, all loaded from Google Fonts.
-- The field of marks in the hero and the closing band is drawn in the page script, in blue on beige. The dot in the closing band opens a short note about the name (`assets/popup.js`). It bends around the pointer, ripples on click,
-  pauses off screen, and is switched off for visitors who ask their device to reduce motion.
+The site matches the Farfield walkthroughs (farfield-demo.vercel.app). The look is set in `assets/poc.css`, loaded last on every
+page, after each page's own styles and `assets/beige.css`. Delete that one line from a page to get the previous look back.
+- Colours: warm off-white page (#F7F7F4), near-black text (#0E1116), grey secondary text (#5A606A), hairline rules (#DDDDD6),
+  one blue for links (#2447D6), and red for corrections (#B3261E). Change them in the `:root` block at the top of `assets/poc.css`.
+- Type: headings in Newsreader, everything else in Inter, served from `assets/fonts` (licences in `assets/fonts/LICENSES.txt`).
+  Labels are small and in sentence case.
+- Panels that show the product are white with a thin border; plain text sits on the page, separated by thin rules.
+- The field of marks in the hero is drawn in the page script. It bends around the pointer, ripples on click, pauses off screen,
+  and is switched off for visitors who ask their device to reduce motion.
 
 ## Booking
 Every "Book a demo" button opens your Google Calendar booking page in a new tab.
