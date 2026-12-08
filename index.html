@@ -85,7 +85,7 @@ section{padding:clamp(72px,9vw,112px) 0} section+section{border-top:1px solid va
 .counted{font-size:12px;font-weight:500;color:var(--red);background:var(--red-soft);padding:2px 8px;display:inline-block}
 .tag{font-size:11.5px;font-weight:500;color:var(--blue);background:var(--blue-soft);padding:1px 7px;display:inline-block}
 /* how it works: pinned timeline */
-.scrolly{height:340vh;position:relative}
+.scrolly{height:300vh;position:relative}
 .pin{position:sticky;top:60px;height:calc(100vh - 60px);display:flex;align-items:center}
 .pin .wrap{width:100%}
 .pgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:28px}
@@ -94,14 +94,15 @@ section{padding:clamp(72px,9vw,112px) 0} section+section{border-top:1px solid va
 .sb{position:relative;padding:14px 0 14px 40px;cursor:pointer;outline-offset:2px}
 .tn{position:absolute;left:0;top:24px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid var(--muted);box-sizing:border-box;transition:background .25s,border-color .25s,box-shadow .25s}
 .sb .t{font:400 30px/1.15 var(--serif);color:var(--ink);display:flex;gap:14px;align-items:baseline;transition:color .25s} .sb .t small{font:500 13px var(--sans);color:var(--muted)}
-.sb p{margin:0;font-size:16px;max-width:36ch;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease,margin .3s}
-.sb:not(.on) .t{color:color-mix(in srgb,var(--muted) 55%,var(--bg))}
-.sb.on .t small{color:var(--blue)} .sb.on p{max-height:120px;opacity:1;margin-top:8px}
+.sb p{margin:8px 0 0;font-size:15.5px;max-width:36ch;transition:color .3s ease}
+.sb:not(.on) .t,.sb:not(.on) p{color:color-mix(in srgb,var(--muted) 50%,var(--bg))}
+.sb.on .t small{color:var(--blue)} 
 .sb.on .tn{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 5px var(--blue-soft)}
 .mwin{display:none}
 .win{background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:0 24px 50px -36px rgba(14,17,22,.45);overflow:hidden}
 .win .hd{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)} .win .hd b{color:var(--ink);font-weight:600}
-.pane{padding:20px;min-height:470px} @media (max-height:780px) and (min-width:981px){.pane{min-height:0;padding:14px} .pin h2{font-size:32px} .pgrid{margin-top:12px}} .pane[hidden]{display:none}
+.pane{padding:20px} #stick .panes{display:grid} #stick .pane{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s ease,visibility 0s linear .3s} #stick .pane.cur{visibility:visible;opacity:1;transition:opacity .3s ease}
+@media (max-height:800px) and (min-width:981px){.pane{padding:14px} #stick .mail{font-size:14px} #stick .bub{margin-bottom:5px;padding:6px 10px} .pin h2{font-size:32px} .pgrid{margin-top:12px} .sb{padding:10px 0 10px 40px} .tn{top:20px}}
 .app{border:1px solid var(--line);border-radius:4px;padding:12px 14px}
 .app .ah{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
 .bub{font-size:13.5px;padding:8px 11px;border-radius:10px;max-width:85%;margin-bottom:8px} .bub.u{background:var(--band);margin-left:auto;width:fit-content} .bub.a{border:1px solid var(--line);color:var(--muted)}
@@ -191,7 +192,7 @@ footer{padding:26px 0 44px;font-size:13px;color:var(--muted);border-top:1px soli
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important} html{scroll-behavior:auto}}
 @media (max-width:1100px){.plat{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start} .plat .wire{display:none} .plat>.pcol:last-child{grid-column:1/-1}}
 @media (max-width:980px){.nav .links{display:none} .pcards{grid-template-columns:repeat(2,minmax(0,1fr))} .calc,.secg,.teamg{grid-template-columns:minmax(0,1fr)}
-  .scrolly{height:auto} .pin{position:static;height:auto;display:block} .pgrid{grid-template-columns:minmax(0,1fr)} .stickcol{display:none} .mwin{display:block;margin-top:18px} .sb{padding-bottom:40px} .sb p{max-height:none;opacity:1;margin-top:8px} .sb:not(.on) .t{color:var(--ink)} .tl::before{bottom:40px}}
+  .scrolly{height:auto} .pin{position:static;height:auto;display:block} .pgrid{grid-template-columns:minmax(0,1fr)} .stickcol{display:none} .mwin{display:block;margin-top:18px} .sb{padding-bottom:40px} .sb:not(.on) .t{color:var(--ink)} .sb:not(.on) p{color:var(--text)} .tl::before{bottom:40px}}
 @media (max-width:640px){.pcards,.prongs,.chat .cols,.plat{grid-template-columns:minmax(0,1fr)} .trs{grid-template-columns:1fr} .pane{min-height:0;padding:14px} .sb{padding-left:28px} .sb .t{font-size:28px} .apps{grid-template-columns:1fr 1fr}}
 
 footer .fl{display:flex;gap:18px} footer a{text-decoration:none} footer a:hover{color:var(--ink)}</style>
@@ -244,7 +245,7 @@ footer .fl{display:flex;gap:18px} footer a{text-decoration:none} footer a:hover{
 </div></section>
 
 <section id="how"><div class="scrolly" id="scrolly"><div class="pin"><div class="wrap">
-  <div class="label">How it works</div><h2>From a quiet fix to a fix that holds</h2>
+  <div class="label">How it works</div><h2>From employee corrections to verified fixes</h2>
   <div class="pgrid">
     <ol class="tl"><li class="sb" data-i="0" tabindex="0"><span class="tn" aria-hidden="true"></span>
   <div class="t"><small>01</small>Capture</div><p>Re-prompts in the AI chat, then the edits people make afterwards in Gmail, Excel, Word or PowerPoint.</p><div class="mwin win"><div class="pane" data-title="Capture">
@@ -262,7 +263,7 @@ footer .fl{display:flex;gap:18px} footer a{text-decoration:none} footer a:hover{
   <div class="gnum"><b data-to="14">14</b> h a month · <span data-to="161">161</span> emails</div></div><div class="grp" style="--w:31.4%;--gd:1.40s">
   <div class="gname"><span class="gr">3</span>Figure from the wrong period</div><div class="gbar"><i></i></div>
   <div class="gnum"><b data-to="12">12</b> h a month · <span data-to="101">101</span> emails</div></div></div></div></li><li class="sb" data-i="2" tabindex="0"><span class="tn" aria-hidden="true"></span>
-  <div class="t"><small>03</small>Fix</div><p>Each pattern gets a proposed instruction change or engineering ticket, sent to the owner you choose.</p><div class="mwin win"><div class="pane" data-title="Fix"><div class="tk">
+  <div class="t"><small>03</small>Fix</div><p>Each pattern gets a proposed instruction change or engineering ticket, routed to the right owner.</p><div class="mwin win"><div class="pane" data-title="Fix"><div class="tk">
   <div class="k">Proposed fix for pattern 1</div><h4>Connect the AI to the market data feed</h4>
   <div class="from">Consensus or prices from before the release · 38 hours a month</div>
   <div class="kinds"><span>Instruction change</span><span class="on">Engineering ticket</span></div>
@@ -270,12 +271,12 @@ footer .fl{display:flex;gap:18px} footer a{text-decoration:none} footer a:hover{
   <div class="route"><div><div class="k" style="margin-bottom:4px">Send to</div><div class="sel">Engineering <small>example</small></div></div>
     <div class="send"><span class="b1">Send to owner</span><span class="b2">Sent to Engineering</span></div></div>
 </div><p class="note2">Owners are examples. Routing follows your setup, and your team makes the change.</p></div></div></li><li class="sb" data-i="3" tabindex="0"><span class="tn" aria-hidden="true"></span>
-  <div class="t"><small>04</small>Verify</div><p>Farfield keeps watching the workflow, so you can see whether the correction comes back.</p><div class="mwin win"><div class="pane vf" data-title="Verify"><h4>Consensus or prices from before the release</h4><div class="k">Times this correction was made each week, research team</div><svg viewBox="0 0 560 210" role="img" aria-label="Weekly count of this correction over twelve weeks, with the change shipped after week seven">
+  <div class="t"><small>04</small>Verify</div><p>Farfield keeps tracking the workflow to show whether the correction comes back.</p><div class="mwin win"><div class="pane vf" data-title="Verify"><h4>Consensus or prices from before the release</h4><div class="k">Times this correction was made each week, research team</div><svg viewBox="0 0 560 210" role="img" aria-label="Weekly count of this correction over twelve weeks, with the change shipped after week seven">
 <g class="grid"><line x1="34" x2="526" y1="192.0" y2="192.0"/><text x="26" y="196.0">0</text><line x1="34" x2="526" y1="105.0" y2="105.0"/><text x="26" y="109.0">50</text><line x1="34" x2="526" y1="18.0" y2="18.0"/><text x="26" y="22.0">100</text></g><line class="mk" x1="324.7" x2="324.7" y1="12" y2="192"/><text class="mkt" x="330.7" y="24">Change shipped</text>
 <path class="ln" d="M34.0,63.2 L78.7,51.1 L123.5,58.0 L168.2,44.1 L212.9,54.5 L257.6,47.6 L302.4,52.8 L347.1,85.9 L391.8,108.5 L436.5,120.7 L481.3,127.6 L526.0,132.8" pathLength="1"/><circle class="pt" cx="34.0" cy="63.2" r="3" style="--pd:0.25s"/><circle class="pt" cx="78.7" cy="51.1" r="3" style="--pd:0.36s"/><circle class="pt" cx="123.5" cy="58.0" r="3" style="--pd:0.47s"/><circle class="pt" cx="168.2" cy="44.1" r="3" style="--pd:0.58s"/><circle class="pt" cx="212.9" cy="54.5" r="3" style="--pd:0.69s"/><circle class="pt" cx="257.6" cy="47.6" r="3" style="--pd:0.80s"/><circle class="pt" cx="302.4" cy="52.8" r="3" style="--pd:0.91s"/><circle class="pt" cx="347.1" cy="85.9" r="3" style="--pd:1.02s"/><circle class="pt" cx="391.8" cy="108.5" r="3" style="--pd:1.13s"/><circle class="pt" cx="436.5" cy="120.7" r="3" style="--pd:1.24s"/><circle class="pt" cx="481.3" cy="127.6" r="3" style="--pd:1.35s"/><circle class="pt" cx="526.0" cy="132.8" r="3" style="--pd:1.46s"/>
 <text class="ax" x="34.0" y="208">Week 1</text><text class="ax" x="526.0" y="208" text-anchor="end">Week 12</text></svg>
   <p class="note2">The pattern stays linked to its fix, so the team can see whether the correction keeps coming back.</p></div></div></li></ol>
-    <div class="stickcol" id="stick"><div class="win"><div class="hd"><span>Farfield · <b id="winTitle">Capture</b></span><span>Research update email · sample data</span></div><div class="pane" data-title="Capture">
+    <div class="stickcol" id="stick"><div class="win"><div class="hd"><span>Farfield · <b id="winTitle">Capture</b></span><span>Research update email · sample data</span></div><div class="panes"><div class="pane" data-title="Capture">
   <div class="app"><div class="ah"><span>ChatGPT</span><span>visible in chat history</span></div>
     <div class="bub u s1">Draft a client email on Calloway Foods’ third-quarter results.</div><div class="bub a s2">Calloway Foods beat third-quarter revenue estimates by 4%, a strong quarter driven by pricing. Volume growth held steady at 3%, and management kept f…</div>
     <div class="bub u s3">That’s too long. Keep it under 50 words.</div><div class="crow"><span class="counted s4">Re-prompt counted as a correction</span></div></div>
@@ -299,7 +300,7 @@ footer .fl{display:flex;gap:18px} footer a{text-decoration:none} footer a:hover{
 <g class="grid"><line x1="34" x2="526" y1="192.0" y2="192.0"/><text x="26" y="196.0">0</text><line x1="34" x2="526" y1="105.0" y2="105.0"/><text x="26" y="109.0">50</text><line x1="34" x2="526" y1="18.0" y2="18.0"/><text x="26" y="22.0">100</text></g><line class="mk" x1="324.7" x2="324.7" y1="12" y2="192"/><text class="mkt" x="330.7" y="24">Change shipped</text>
 <path class="ln" d="M34.0,63.2 L78.7,51.1 L123.5,58.0 L168.2,44.1 L212.9,54.5 L257.6,47.6 L302.4,52.8 L347.1,85.9 L391.8,108.5 L436.5,120.7 L481.3,127.6 L526.0,132.8" pathLength="1"/><circle class="pt" cx="34.0" cy="63.2" r="3" style="--pd:0.25s"/><circle class="pt" cx="78.7" cy="51.1" r="3" style="--pd:0.36s"/><circle class="pt" cx="123.5" cy="58.0" r="3" style="--pd:0.47s"/><circle class="pt" cx="168.2" cy="44.1" r="3" style="--pd:0.58s"/><circle class="pt" cx="212.9" cy="54.5" r="3" style="--pd:0.69s"/><circle class="pt" cx="257.6" cy="47.6" r="3" style="--pd:0.80s"/><circle class="pt" cx="302.4" cy="52.8" r="3" style="--pd:0.91s"/><circle class="pt" cx="347.1" cy="85.9" r="3" style="--pd:1.02s"/><circle class="pt" cx="391.8" cy="108.5" r="3" style="--pd:1.13s"/><circle class="pt" cx="436.5" cy="120.7" r="3" style="--pd:1.24s"/><circle class="pt" cx="481.3" cy="127.6" r="3" style="--pd:1.35s"/><circle class="pt" cx="526.0" cy="132.8" r="3" style="--pd:1.46s"/>
 <text class="ax" x="34.0" y="208">Week 1</text><text class="ax" x="526.0" y="208" text-anchor="end">Week 12</text></svg>
-  <p class="note2">The pattern stays linked to its fix, so the team can see whether the correction keeps coming back.</p></div></div></div>
+  <p class="note2">The pattern stays linked to its fix, so the team can see whether the correction keeps coming back.</p></div></div></div></div>
   </div>
 </div></div></div></section>
 
@@ -317,18 +318,18 @@ footer .fl{display:flex;gap:18px} footer a{text-decoration:none} footer a:hover{
 </div></section>
 
 <section id="security"><div class="wrap">
-  <div class="label">Security and access</div><h2>Your company decides what Farfield can see</h2>
+  <div class="label">Security and access</div><h2>Companies control what Farfield can see</h2>
   <div class="secg">
     <div class="seclist">
-      <div><b>A macOS desktop app</b><p>Uses the Mac’s accessibility permission, which each employee grants.</p></div>
-      <div><b>Approved apps only</b><p>Reads the window in front only when it is an app your company allows.</p></div>
-      <div><b>Consent first</b><p>Chat reading stays off until the employee agrees. First prompts are never saved.</p></div>
-      <div><b>You set the wording level</b><p>Share themes only, masked wording, or full wording.</p></div>
+      <div><b>A macOS desktop app</b><p>Runs with the Mac’s accessibility permission, granted by each employee.</p></div>
+      <div><b>Approved apps only</b><p>Reads the window in front only when it is an application the company has approved.</p></div>
+      <div><b>Consent first</b><p>Chat reading stays off until each employee opts in. First prompts are never saved.</p></div>
+      <div><b>Configurable wording level</b><p>Each company chooses whether to share themes only, masked wording or full wording.</p></div>
     </div>
     <div class="settings" aria-label="Sample company settings">
       <div class="shd"><b>Company settings</b><span>Sample</span></div>
       <div class="sblk"><div class="sk2">Apps Farfield may read</div><div class="trs"><div class="tr"><span>ChatGPT</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow ChatGPT"><i></i></button></div><div class="tr"><span>Claude</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Claude"><i></i></button></div><div class="tr"><span>Gemini</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Gemini"><i></i></button></div><div class="tr"><span>Gmail</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Gmail"><i></i></button></div><div class="tr"><span>Excel</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Excel"><i></i></button></div><div class="tr"><span>Word</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Word"><i></i></button></div><div class="tr"><span>PowerPoint</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow PowerPoint"><i></i></button></div><div class="tr"><span>Slack</span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Allow Slack"><i></i></button></div><div class="tr"><span>Messages</span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Allow Messages"><i></i></button></div></div></div>
-      <div class="sblk"><div class="sk2">Wording shared with your team</div>
+      <div class="sblk"><div class="sk2">Wording shared internally</div>
         <div class="seg" role="group" aria-label="Wording level"><button type="button" data-w="themes" aria-pressed="false">Themes only</button><button type="button" data-w="masked" aria-pressed="true">Masked</button><button type="button" data-w="full" aria-pressed="false">Full</button></div>
         <div class="wprev" id="wordPrev">[Company] <del>beat estimates by ▮▮</del> <ins>came in ▮▮ above consensus</ins></div></div>
       <div class="sblk"><div class="sk2">Chat reading</div><div class="cons">Off until each employee agrees</div></div>
@@ -468,12 +469,12 @@ footer .fl{display:flex;gap:18px} footer a{text-decoration:none} footer a:hover{
     function f(ts){ if(!t0) t0=ts; var x=Math.min(1,Math.max(0,(ts-t0-delay)/1300)); el.textContent=Math.round(to*(1-Math.pow(1-x,3))); if(x<1) requestAnimationFrame(f); } requestAnimationFrame(f); }); }
   function play(p){ if(reduce) return; p.classList.remove('play'); void p.offsetWidth; p.classList.add('play'); if(p.querySelector('[data-to]')) count(p); }
   function act(i){ if(i===cur) return; cur=i; sb.forEach(function(s,k){ s.classList.toggle('on',k===i); s.setAttribute('aria-current',k===i?'step':'false'); });
-    dp.forEach(function(p,k){ p.hidden=k!==i; }); ttl.textContent=dp[i].getAttribute('data-title'); play(wide()?dp[i]:sb[i].querySelector('.pane')); }
+    dp.forEach(function(p,k){ p.classList.toggle('cur',k===i); }); ttl.textContent=dp[i].getAttribute('data-title'); play(wide()?dp[i]:sb[i].querySelector('.pane')); }
   function span(){ return sc.offsetHeight-window.innerHeight+60; }
   function onScroll(){ if(!wide()) return; var r=sc.getBoundingClientRect(); var p=(60-r.top)/span(); if(p<-.2||p>1.2) return; act(Math.min(3,Math.max(0,Math.floor(p*4)))); }
   window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll);
   if(IO){ var o=new IntersectionObserver(function(es){ if(wide()) return; es.forEach(function(en){ if(en.isIntersecting) act(+en.target.getAttribute('data-i')); }); },{rootMargin:'-40% 0px -40% 0px'}); sb.forEach(function(s){ o.observe(s); }); }
-  dp.forEach(function(p,k){ p.hidden=k!==0; }); sb[0].classList.add('on');
+  dp.forEach(function(p,k){ p.classList.toggle('cur',k===0); }); sb[0].classList.add('on');
   sb.forEach(function(s,k){ s.addEventListener('click',function(){ if(!wide()) return; var top=sc.getBoundingClientRect().top+window.pageYOffset-60; window.scrollTo({top:top+(k+.5)/4*span(),behavior:reduce?'auto':'smooth'}); }); });
   // calculator
   var f=document.getElementById('calc');
