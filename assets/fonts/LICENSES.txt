@@ -5,3 +5,4 @@ Downloaded from the Fontsource copies of the Google Fonts (cdn.jsdelivr.net/npm/
 
   Inter        (c) The Inter Project Authors (Rasmus Andersson). Regular, Medium, SemiBold. Interface text and figures.
   Newsreader   (c) The Newsreader Project Authors (Production Type). Regular and Italic. Page titles and headlines.
+  IBM Plex Mono (c) 2017 IBM Corp., Reserved Font Name "Plex". Regular, Latin subset (woff). Small labels on the home page.
