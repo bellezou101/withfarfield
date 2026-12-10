@@ -11,9 +11,9 @@ Everything the pages need is inside the files, apart from the favicon and share 
 
 ## Home page (rebuilt after John's meeting)
 `index.html` keeps all of its styles and scripts inside the file and loads only `assets/fonts`, `lockup_light.png` and the favicons.
-Sections, in order: hero (visibility and recommendations), problem, platform (pick an app to see what Farfield records),
-how it works (a timeline that follows the scroll through capture, cluster, fix and verify), why it adds up (a rework calculator),
-security and access (a sample company settings panel), come chat with us, and the team.
+Sections, in order: hero, problem, what we provide (visibility and recommendations), platform (pick an app to see what Farfield
+records), how it works (a timeline that follows the scroll through capture, cluster, fix and verify), why this is urgent,
+security and access (a sample company settings panel), the pilot cohort, and the team.
 Examples on the page use sample data from a synthetic research team.
 
 ## Look and feel
@@ -28,7 +28,7 @@ The site matches the Farfield walkthroughs (farfield-demo.vercel.app). On `produ
   and is switched off for visitors who ask their device to reduce motion.
 
 ## Booking
-Every "Book a demo" and "Show us a workflow" button opens your Google Calendar booking page in a new tab.
+The "Apply for the pilot" buttons in the menus jump to the pilot cohort section on the home page; the other "Apply" buttons open your Google Calendar booking page in a new tab.
 To change it, search for `calendar.app.google` in the three HTML files.
 
 ## The Careers form
