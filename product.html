@@ -1,1061 +1,125 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product | Farfield</title>
-<meta name="description" content="How Farfield captures what employees fix after AI responds, finds the patterns, proposes the fix, tests it, and tracks whether rework falls.">
-<meta name="theme-color" content="#F4F3EF">
+<meta name="description" content="How Farfield captures the corrections employees make after AI, groups them, proposes fixes and tracks whether they hold.">
+<meta name="theme-color" content="#0E1116">
 <link rel="canonical" href="https://withfarfield.com/product.html">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="Product | Farfield"><meta property="og:description" content="How Farfield captures what employees fix after AI responds, finds the patterns, proposes the fix, tests it, and tracks whether rework falls."><meta property="og:type" content="website"><meta property="og:image" content="https://withfarfield.com/assets/og.png"><meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.className="js";</script>
-<style>/* ===================================================================
-   Farfield: signal-field design system
-   ink / electric blue / chalk, serif display, mono labels
-   =================================================================== */
-:root{
-  --ink:#06080C; --ink-2:#0B0F16; --ink-3:#111724; --line-d:#1E2535; --line-d2:#2B3449;
-  --chalk:#EDEFF4; --chalk-2:#E3E6ED; --line:#D3D8E2; --white:#fff;
-  --blue:#4D7CFF; --blue-lt:#9DB6FF; --blue-deep:#2A50E6;
-  --text:#363C4A; --muted:#667084; --text-d:#B7BDCA; --muted-d:#7C859A;
-  --red:#FF6B5E; --green:#2BCB8A; --red-l:#C2362B; --green-l:#0E7A4B;
-  --serif:"Newsreader","Source Serif 4","Iowan Old Style",Georgia,"Times New Roman",serif;
-  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --max:1360px; --pad:clamp(20px,4vw,56px);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--ink);-webkit-text-size-adjust:100%}
-body{margin:0;font:400 17px/1.6 var(--sans);color:var(--text);background:var(--chalk);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
-img,svg,canvas{max-width:100%}
-a{color:inherit}
-p{margin:0}
-h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:400;color:var(--ink);text-wrap:balance}
-.dark h1,.dark h2,.dark h3,.blue h1,.blue h2,.blue h3{color:#fff}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.sec{position:relative;padding:clamp(88px,11vw,168px) 0}
-.sec.dark{background:var(--ink);color:var(--text-d)}
-.sec.blue{background:var(--blue-deep);color:#DCE5FF}
-.sec.chalk{background:var(--chalk)}
-.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--ink);padding:8px 12px;z-index:200}
-.skip:focus{left:8px}
-.mono,.label,.lbl{font-family:var(--mono)}
-.label{display:flex;align-items:center;gap:16px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.label::after{content:"";flex:1;height:1px;background:currentColor;opacity:.28}
-.dark .label{color:var(--muted-d)}.blue .label{color:#BFD0FF}
-.label b{font-weight:500;color:var(--blue)}.dark .label b{color:var(--blue-lt)}.blue .label b{color:#fff}
-.lbl{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d);margin-bottom:12px}
-.lead{font:400 17px/1.55 var(--sans);color:var(--text);max-width:46ch}
-.dark .lead{color:var(--text-d)}.blue .lead{color:#DCE5FF}
-.head{display:grid;grid-template-columns:repeat(12,1fr);gap:28px clamp(16px,2.2vw,36px);align-items:end;margin-top:clamp(28px,3.4vw,48px)}
-.head h2{grid-column:1/span 8;font-size:clamp(38px,5.4vw,80px);line-height:1.02;letter-spacing:-.032em}
-.head .lead{grid-column:9/span 4;padding-bottom:.5em}
-.head.solo h2{grid-column:1/-1;max-width:14em}
-
-/* ---------------- buttons ---------------- */
-.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--sans);letter-spacing:-.005em;padding:16px 24px;border-radius:4px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease;white-space:nowrap;background:#fff;color:var(--ink)}
-.btn .arr{display:inline-block;transition:transform .2s ease}
-.btn:hover{background:var(--blue);color:#fff}
-.btn:hover .arr{transform:translateX(4px)}
-.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
-.btn.ghost:hover{background:transparent;border-color:#fff;color:#fff}
-.btn.dk{background:var(--ink);color:#fff}.btn.dk:hover{background:var(--blue)}
-.btn.sm{padding:11px 16px;font-size:15px}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue-lt);outline-offset:3px}
-
-/* ---------------- nav ---------------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:80;background:rgba(6,8,12,.55);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.07)}
-.nav-in{display:flex;align-items:center;gap:40px;height:68px}
-.nav .logo{display:block;line-height:0}.nav .logo img{height:24px;width:auto;display:block}
-.nav ul{display:flex;gap:30px;list-style:none;margin:0 auto 0 8px;padding:0}
-.nav ul a{font:500 15px/1 var(--sans);color:#B7BDCA;text-decoration:none;transition:color .15s}
-.nav ul a:hover,.nav ul a[aria-current]{color:#fff}
-.menu-btn{display:none;margin-left:auto;width:42px;height:42px;background:none;border:1px solid rgba(255,255,255,.2);color:#fff;cursor:pointer;align-items:center;justify-content:center;border-radius:4px}
-.menu-btn svg{width:20px;height:20px}
-.mnav{display:none}
-
-/* ---------------- cursor + rail ---------------- */
-.rail{position:fixed;left:clamp(12px,1.6vw,28px);top:50%;transform:translateY(-50%);z-index:70;display:none;flex-direction:column;gap:14px;mix-blend-mode:difference}
-.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.55;transition:opacity .2s}
-.rail a i{display:block;width:14px;height:1px;background:#fff;transition:width .25s ease}
-.rail a span{opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s;white-space:nowrap}
-.rail a:hover,.rail a.on{opacity:1}
-.rail a.on i{width:30px}
-.rail a.on span,.rail a:hover span{opacity:1;transform:none}
-@media (min-width:1280px) and (hover:hover){.rail{display:flex}}
-
-/* ---------------- hero ---------------- */
-.hero{position:relative;background:var(--ink);color:var(--text-d);overflow:hidden;isolation:isolate}
-.field-cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,8,12,.92) 0%,rgba(6,8,12,.7) 34%,rgba(6,8,12,0) 66%),linear-gradient(0deg,rgba(6,8,12,.9) 0%,rgba(6,8,12,0) 34%)}
-.hero-in{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:132px var(--pad) 0}
-.hero h1{font-size:clamp(44px,7.6vw,118px);line-height:.98;letter-spacing:-.04em;max-width:11.6em;font-weight:300}
-.hero h1 em{font-style:italic;color:var(--blue-lt);font-weight:300}
-.hero .lead{margin-top:clamp(22px,2.6vw,36px);max-width:44ch}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3vw,40px)}
-.hero-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;margin-top:clamp(40px,6vw,88px);padding:20px 0 24px;border-top:1px solid rgba(255,255,255,.12);font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d)}
-.hero-bar .by{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.hero-bar .by b{font-weight:500;color:#E9ECF3}
-.hero-bar .hint{display:flex;align-items:center;gap:10px}
-.hero-bar .hint i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(77,124,255,.6);animation:beat 2.4s ease-out infinite}
-@keyframes beat{0%{box-shadow:0 0 0 0 rgba(77,124,255,.55)}70%,100%{box-shadow:0 0 0 12px rgba(77,124,255,0)}}
-
-/* ---------------- plates and artifacts ---------------- */
-.plate{position:relative;margin:0;background:var(--ink-2);color:#E6E9F0;border:1px solid var(--line-d)}
-.plate::before,.plate::after{content:"+";position:absolute;font:400 13px/1 var(--mono);color:#8892A8;z-index:3}
-.plate::before{left:-8px;top:-10px}.plate::after{right:-8px;bottom:-9px}
-.plate-head{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line-d);font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d)}
-.plate-head .fg{color:var(--blue-lt)}
-.plate-head .ft{margin-right:auto}
-.plate-head .sd{margin-left:auto;border:1px solid var(--line-d2);padding:4px 8px;color:#98A1B5}
-.plate-body{padding:clamp(16px,2vw,26px)}
-.plate .lbl{color:var(--muted-d)}
-/* paper sheet with tracked changes */
-.sheet{background:#fff;color:#12151C;padding:20px 22px;max-width:100%;transform:rotate(-.5deg);box-shadow:0 24px 40px -22px rgba(0,0,0,.7)}
-.doc-title{display:flex;justify-content:space-between;gap:10px;font:500 11px/1.3 var(--mono);letter-spacing:.06em;color:#6A7080;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #E3E6ED}
-.rl{font:400 17px/1.5 var(--serif);margin:0 0 12px;color:#12151C}
-.rl .loc{display:block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8A91A3;margin-bottom:5px}
-.old{color:var(--red-l);background:linear-gradient(var(--red-l),var(--red-l)) no-repeat 0 56%/0% 1.5px;transition:background-size .6s ease var(--d,.6s)}
-.live .old{background-size:100% 1.5px}
-.new{color:var(--green-l);opacity:0;transition:opacity .5s ease calc(var(--d,.6s) + .5s)}
-.live .new{opacity:1}
-.margin-note{font:500 11px/1.4 var(--mono);color:#6A7080;border-left:2px solid var(--blue);padding-left:10px;margin-top:4px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.tags span{font:500 11px/1 var(--mono);letter-spacing:.04em;border:1px solid var(--line-d2);padding:7px 10px;color:#CFD5E2}
-.cap-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px;align-items:start}
-.bubs{display:grid;gap:8px;justify-items:start}
-.bub{font:400 13px/1.2 var(--sans);color:#fff;background:var(--blue-deep);padding:10px 13px;border-radius:14px 14px 14px 3px;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
-.live .bub{opacity:1;transform:none}
-.bub:nth-child(1){transition-delay:.3s}.bub:nth-child(2){transition-delay:.8s}.bub:nth-child(3){transition-delay:1.3s}
-/* cluster map and tables */
-.pat-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;align-items:center}
-.clmap{width:100%;height:auto;display:block}
-.clmap circle{transform:translate(var(--sx,0),var(--sy,0));transition:transform 1.6s cubic-bezier(.22,.8,.22,1) calc(var(--k)*9ms + .2s),opacity .6s ease}
-.live .clmap circle{transform:translate(var(--tx,0),var(--ty,0))}
-.clmap .hit{fill:var(--blue-lt)}.clmap .noise{fill:#4A5570}
-.clmap .ring{fill:none;stroke:#2B3449;stroke-dasharray:3 4;opacity:0;transition:opacity .8s ease 1.6s}.live .clmap .ring{opacity:1}
-.clmap text{font:500 11px var(--mono);letter-spacing:.1em;fill:#8D96AB;opacity:0;transition:opacity .8s ease 1.8s}.live .clmap text{opacity:1}
-.tr{display:grid;grid-template-columns:minmax(72px,96px) minmax(40px,1fr) 46px 50px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line-d);font:400 13px/1.2 var(--sans);color:#D4D9E4}
-.tr.h{border-top:0;padding-top:0;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d)}
-.tr .bar{height:5px;background:#1A2132;position:relative;overflow:hidden}
-.tr .bar::after{content:"";position:absolute;inset:0;width:0;background:var(--blue);transition:width 1s ease .3s}
-.live .tr .bar::after{width:var(--w)}
-.tr b{font-weight:500;color:#fff}.tr em{font-style:normal;font-weight:500;color:var(--green);text-align:right}
-.theme{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border:1px solid var(--line-d);padding:12px 14px;margin-top:8px;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
-.live .theme{opacity:1;transform:none}.live .theme:nth-of-type(1){transition-delay:.6s}.live .theme:nth-of-type(2){transition-delay:.9s}
-.theme b{display:block;font:500 15px/1.3 var(--sans);color:#fff}.theme span{font:400 13px var(--sans);color:var(--muted-d)}.theme em{font:500 13px var(--mono);font-style:normal;color:#fff;white-space:nowrap}
-/* fix ticket */
-.seg{display:grid;grid-template-columns:1fr 1fr;width:100%;border:1px solid var(--line-d2)}
-.seg button{font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:14px 10px;border:0;background:transparent;color:#98A1B5;cursor:pointer;width:100%;transition:background .15s,color .15s}
-.seg button+button{border-left:1px solid var(--line-d2)}
-.seg button[aria-selected="true"]{background:#fff;color:var(--ink)}
-.route{margin-top:18px;position:relative}.route[hidden]{display:none}
-.route .meta{font:500 11px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted-d);text-transform:uppercase}
-.route h4{font:400 clamp(22px,2vw,28px)/1.2 var(--serif);color:#fff;margin:8px 0 14px;letter-spacing:-.01em}
-.instr{font:400 13px/1.6 var(--mono);color:#D4D9E4;border-left:2px solid var(--blue);background:#0E1320;padding:14px 16px;opacity:0;transform:translateY(6px);transition:opacity .5s ease .1s,transform .5s ease .1s}
-.live .instr{opacity:1;transform:none}
-.instr small{display:block;margin-top:10px;font:400 11px/1.4 var(--mono);color:var(--muted-d)}
-.acts{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
-.act{font:500 13px/1 var(--mono);letter-spacing:.04em;padding:12px 14px;border:1px solid var(--line-d2);color:#D4D9E4}
-.act.p{background:var(--blue);border-color:var(--blue);color:#fff}
-.approve{position:relative;overflow:hidden;min-width:150px;text-align:center}
-.approve .l2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--green);color:#04130C;opacity:0;transition:opacity .35s ease 1.5s}
-.live .approve .l2{opacity:1}
-.stamp{position:absolute;right:6px;top:-6px;font:500 13px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--green);border:2px solid var(--green);padding:8px 12px;transform:rotate(-8deg) scale(1.5);opacity:0;transition:opacity .25s ease 1.9s,transform .35s cubic-bezier(.2,1.2,.3,1) 1.9s}
-.live .stamp{opacity:.9;transform:rotate(-8deg) scale(1)}
-.ev{display:grid;gap:8px}
-.ev .it{border:1px solid var(--line-d);padding:10px 12px;font:400 13px/1.5 var(--sans);opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
-.live .ev .it{opacity:1;transform:none}.live .ev .it:nth-child(2){transition-delay:.25s}.live .ev .it:nth-child(3){transition-delay:.5s}
-.ev .it small{display:block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d);margin-bottom:5px}
-.ev .a{color:var(--red)}.ev .e{color:var(--green)}
-/* verification log */
-.term{display:grid;gap:10px}
-.tl{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line-d);opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
-.live .tl{opacity:1;transform:none}.live .tl+.tl{transition-delay:.35s}
-.tl i{font:500 13px/1 var(--mono);font-style:normal;width:22px;height:22px;display:grid;place-items:center;flex:none;margin-top:1px}
-.tl b{display:block;font:500 15px/1.3 var(--sans);margin-bottom:3px}.tl span{font:400 13px/1.5 var(--sans)}
-.tl.ok{border-color:rgba(43,203,138,.4);background:rgba(43,203,138,.06);color:#BFF3DB}.tl.ok i{background:var(--green);color:#04130C}.tl.ok b{color:var(--green)}
-.tl.bad{border-color:rgba(255,107,94,.4);background:rgba(255,107,94,.06);color:#FFD2CD}.tl.bad i{background:var(--red);color:#1A0503}.tl.bad b{color:var(--red)}
-.ba{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:10px 0;border-top:1px solid var(--line-d);align-items:center}
-.ba:first-of-type{border-top:0}
-.ba b{font:500 15px/1.3 var(--sans);color:#fff}.ba .s{font:400 13px var(--sans);color:var(--muted-d)}
-.ba .n{font:300 28px/1 var(--serif);letter-spacing:-.02em;text-align:right;white-space:nowrap;color:#fff}
-.ba .n .x{color:var(--red)}.ba .n .y{color:var(--green)}.ba .n i{font-style:normal;color:var(--muted-d);margin:0 6px;font-size:17px}
-.ba .t{grid-column:1/-1;height:3px;background:#1A2132;position:relative;overflow:hidden}
-.ba .t::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--green);transition:width 1.1s ease .3s}
-.live .ba .t::after{width:var(--w)}
-/* queue */
-.q-head b{display:block;font:300 28px/1.1 var(--serif);color:#fff;letter-spacing:-.015em}.q-head span{display:block;font:400 13px/1.5 var(--sans);color:var(--muted-d);margin-top:6px}
-.q-item{border:1px solid var(--line-d);margin-top:12px}.q-item.open{border-color:var(--blue)}
-.q-row{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:14px 16px}
-.q-row .rank{font:500 11px var(--mono);color:var(--blue-lt)}
-.q-row .tt b{display:block;font:500 15px/1.3 var(--sans);color:#fff}.q-row .tt em{display:block;font:400 13px var(--sans);font-style:normal;color:var(--muted-d);margin-top:2px}
-.q-row .mm{text-align:right}.q-row .mm b{display:block;font:500 13px var(--mono);color:#fff}.q-row .mm em{display:block;font:400 13px var(--sans);font-style:normal;color:var(--muted-d)}
-.q-body{padding:0 16px 16px 58px}.q-body p{font:400 13px/1.6 var(--mono);color:#D4D9E4;border-left:2px solid var(--blue);background:#0E1320;padding:12px 14px}
-/* chart + stats */
-.chart svg{width:100%;height:auto;display:block}
-.chart .p{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.8s ease .2s}
-.live .chart .p{stroke-dashoffset:0}
-.chart .dm{fill:var(--ink-2);stroke:#fff;stroke-width:1.4;opacity:0;transition:opacity .35s ease calc(.6s + var(--k)*.22s)}
-.live .chart .dm,.live .chart .vl{opacity:1}
-.chart .vl{stroke:#2B3449;stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .35s ease calc(.6s + var(--k)*.22s)}
-.chart text{font:400 11px var(--mono);fill:#8892A8}
-.chart line[stroke="#EAE6DB"],.chart line[stroke="#ECEEF3"]{stroke:#1A2132}
-.chart .tg{stroke:var(--blue-lt);stroke-width:1;stroke-dasharray:5 5}
-.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
-.chart-head b{font:500 15px var(--sans);color:#fff}.chart-head span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted-d)}
-.stat{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:8px}
-.stat b{font:300 44px/1 var(--serif);letter-spacing:-.03em;color:#fff}.stat span{color:var(--muted-d);font-size:15px}.stat em{font-style:normal;font:500 13px var(--mono);color:var(--green)}
-.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line-d);margin-bottom:22px}
-.stats3 div{padding:16px 18px}.stats3 div+div{border-left:1px solid var(--line-d)}
-.stats3 b{display:block;font:300 38px/1.05 var(--serif);letter-spacing:-.025em;color:#fff}.stats3 span{font:400 13px var(--sans);color:var(--muted-d)}
-
-/* ---------------- problem ---------------- */
-.problem{background:var(--chalk)}
-.eg{display:flex;align-items:center;gap:14px;margin:clamp(48px,6vw,88px) 0 24px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.eg::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,#9AA2B5 0 4px,transparent 4px 9px)}
-.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,24px);align-items:start}
-.pgrid .plate:nth-child(2){margin-top:44px}.pgrid .plate:nth-child(4){margin-top:44px}
-.pgrid .plate{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.live .pgrid .plate,.pgrid.live .plate{opacity:1;transform:none}
-.pgrid .plate:nth-child(2){transition-delay:.15s}.pgrid .plate:nth-child(3){transition-delay:.3s}.pgrid .plate:nth-child(4){transition-delay:.45s}
-.pviz{height:156px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0}
-.pcap{font:400 15px/1.45 var(--sans);color:#fff;padding-top:18px;border-top:1px solid var(--line-d);margin-top:18px}
-.pcap .n{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--blue-lt);margin-bottom:8px}
-.cellrow{height:14px;background:#141B2A;border:1px solid var(--line-d)}
-.cellrow.hot{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:400 13px var(--sans);color:var(--muted-d);transition:background .4s ease .5s,border-color .4s ease .5s}
-.cellrow.hot b{font:500 13px var(--mono);color:#fff}
-.live .cellrow.hot{background:rgba(255,107,94,.1);border-color:rgba(255,107,94,.6)}.live .cellrow.hot b{color:var(--red)}
-.tag{position:absolute;right:0;top:0;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border:1px solid rgba(255,107,94,.6);color:var(--red);background:rgba(255,107,94,.08);opacity:0;transform:translateY(-4px);transition:opacity .4s ease .9s,transform .4s ease .9s}
-.live .tag{opacity:1;transform:none}
-.tag.ok{border-color:rgba(43,203,138,.6);color:var(--green);background:rgba(43,203,138,.08);transition-delay:1.6s}
-.fl{font:400 13px var(--sans);color:var(--muted-d)}
-.frow{display:flex;align-items:center;gap:12px}
-.frow s{text-decoration:none;position:relative;font:300 44px/1 var(--serif);color:var(--red);letter-spacing:-.03em}
-.frow s::after{content:"";position:absolute;left:-4px;right:-4px;top:54%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s ease .5s;border-radius:2px}
-.live .frow s::after{transform:scaleX(1)}
-.frow i{font-style:normal;color:var(--muted-d);opacity:0;transition:opacity .3s ease 1s}
-.frow b{font:300 44px/1 var(--serif);color:var(--green);letter-spacing:-.03em;opacity:0;transform:translateX(-8px);transition:opacity .4s ease 1.1s,transform .4s ease 1.1s}
-.live .frow i,.live .frow b{opacity:1;transform:none}
-.p-ten{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
-.p-ten .marks{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
-.p-ten .mk{font:500 11px/1 var(--mono);color:var(--blue-lt);border:1px solid var(--line-d2);padding:4px 5px;opacity:0;transform:scale(.7);transition:opacity .3s ease calc(var(--k)*70ms + .4s),transform .3s ease calc(var(--k)*70ms + .4s)}
-.live .p-ten .mk{opacity:1;transform:none}
-.p-ten .big{font:300 56px/1 var(--serif);color:#fff;letter-spacing:-.04em}
-.p-ten small{font:400 13px var(--sans);color:var(--muted-d);margin-top:4px}
-.problem-foot{margin-top:clamp(56px,7vw,104px);font:300 clamp(26px,3.2vw,46px)/1.15 var(--serif);letter-spacing:-.02em;color:var(--ink);max-width:24em}
-.problem-foot span{color:var(--muted)}
-
-/* ---------------- why (blue field) ---------------- */
-.why{overflow:hidden}
-.why-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,3vw,56px) clamp(16px,2.2vw,36px);align-items:center;margin-top:clamp(28px,3.4vw,48px)}
-.why-copy{grid-column:1/span 6}
-.why-copy h2{font-size:clamp(46px,7.4vw,112px);line-height:.96;letter-spacing:-.04em;font-weight:300}
-.why-copy .lead{margin-top:clamp(22px,2.6vw,36px);max-width:34ch}
-.why-stage{grid-column:7/span 6;position:relative}
-.why-stage .fieldbox{position:relative;aspect-ratio:1/1;max-height:640px;width:100%}
-.why-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dial{margin-top:22px}
-.dial-top{display:flex;justify-content:space-between;gap:16px;font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#BFD0FF;margin-bottom:12px}
-.dial-top b{color:#fff;font-weight:500;transition:opacity .25s}
-.dial input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:grab;display:block;margin:0}
-.dial input[type=range]:active{cursor:grabbing}
-.dial input[type=range]::-webkit-slider-runnable-track{height:1px;background:rgba(255,255,255,.55)}
-.dial input[type=range]::-moz-range-track{height:1px;background:rgba(255,255,255,.55)}
-.dial input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:0;margin-top:-13px;box-shadow:0 0 0 7px rgba(255,255,255,.18)}
-.dial input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 7px rgba(255,255,255,.18)}
-.dial-ends{display:flex;justify-content:space-between;font:400 15px/1.3 var(--sans);color:#DCE5FF;margin-top:6px}
-
-/* ---------------- how it works (pinned) ---------------- */
-.how{padding-bottom:0}
-.steps{position:relative;height:calc(340vh - 120px);margin-top:clamp(28px,3.4vw,48px)}
-.steps-stick{position:sticky;top:84px;height:calc(100vh - 110px);display:flex;align-items:center}
-.steps-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,88px);width:100%;align-items:center}
-.steps-list{position:relative;padding-left:56px}
-.steps-list .track{position:absolute;left:11px;width:1px;top:var(--t,0);height:var(--h,0);background:repeating-linear-gradient(to bottom,#3A4560 0 4px,transparent 4px 9px)}
-.steps-list .fill{position:absolute;left:-1px;top:0;width:3px;height:var(--f,0);background:var(--blue);transition:height .12s linear}
-.step{position:relative;padding:14px 0;opacity:.32;transition:opacity .45s ease}
-.step::before{content:"";position:absolute;left:-52px;top:26px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:1.5px solid #3A4560;transition:background .3s,border-color .3s,box-shadow .3s;z-index:1}
-.step .num{display:block;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--blue-lt);margin-bottom:8px}
-.step h3{font-size:clamp(28px,3vw,44px);line-height:1.04;letter-spacing:-.025em;font-weight:300}
-.step p{margin-top:10px;font:400 15px/1.55 var(--sans);color:var(--text-d);max-width:36ch}
-.step.on{opacity:1}.step.done{opacity:.6}
-.step.on::before,.step.done::before{background:var(--blue);border-color:var(--blue)}
-.step.on::before{box-shadow:0 0 0 6px rgba(77,124,255,.22)}
-.steps-vis{position:relative;height:min(560px,calc(100vh - 150px))}
-.vis{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s ease;pointer-events:none}
-.vis.on{opacity:1;transform:none;pointer-events:auto}
-.vis .plate{height:100%;display:flex;flex-direction:column;background:var(--ink-2)}
-.vis .plate-body{flex:1;overflow:hidden}
-.vis-m{display:none}
-.how-end{height:clamp(40px,6vw,96px)}
-
-/* ---------------- roles ---------------- */
-.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(40px,5vw,72px);border-top:1px solid #C4CAD7}
-.role{padding:36px clamp(18px,2.4vw,40px) 8px 0;position:relative}
-.role+.role{padding-left:clamp(18px,2.4vw,40px);border-left:1px solid #C4CAD7}
-.role .k{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.role h3{font:300 clamp(38px,4.4vw,64px)/1 var(--serif);letter-spacing:-.035em;margin:16px 0 18px;color:var(--ink)}
-.role p{font:400 15px/1.55 var(--sans);color:var(--text);max-width:30ch}
-.role .plate{margin-top:36px;height:176px}
-.role .plate-body{padding:14px 16px;height:calc(100% - 38px);display:flex;flex-direction:column;justify-content:center}
-.role .plate-head{padding:9px 12px;font-size:13px}
-.g-emp{display:flex;align-items:center;gap:18px;position:relative}
-.g-emp .ring{position:absolute;left:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--blue);opacity:0;animation:ping 3.2s ease-out infinite}
-.g-emp .r2{animation-delay:1.05s}.g-emp .r3{animation-delay:2.1s}
-@keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.8);opacity:0}}
-.g-emp ul{list-style:none;margin:0 0 0 62px;padding:0;display:grid;gap:7px;font:400 13px/1.2 var(--sans);color:#E6E9F0}
-.g-emp li::before{content:"✓";color:var(--green);margin-right:9px;font-weight:600}
-.g-ops{display:grid;gap:11px}
-.g-ops div{display:grid;grid-template-columns:92px 1fr 40px;gap:8px;align-items:center;font:400 13px var(--sans);color:var(--muted-d)}
-.g-ops i{height:4px;background:#1A2132;position:relative;overflow:hidden}.g-ops i::after{content:"";position:absolute;inset:0;width:0;background:var(--blue);transition:width 1s ease .3s}
-.live .g-ops i::after{width:var(--w)}.g-ops b{color:var(--green);font:500 11px var(--mono);text-align:right}
-.g-eng{display:grid;gap:6px;font:400 13px/1.4 var(--sans)}.g-eng .a{color:var(--red);background:rgba(255,107,94,.08);padding:6px 8px}.g-eng .e{color:var(--green);background:rgba(43,203,138,.08);padding:6px 8px}
-
-/* ---------------- voices ---------------- */
-.voices .lead{margin-top:0}
-.vlist{margin-top:clamp(40px,5vw,80px);border-top:1px solid var(--line-d2)}
-.vrow{display:grid;grid-template-columns:64px 1fr minmax(240px,.55fr);gap:clamp(16px,3vw,56px);align-items:start;padding:clamp(28px,3.6vw,52px) 0;border-bottom:1px solid var(--line-d2);position:relative;transition:padding .35s ease}
-.vrow::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--blue);transition:width .6s ease}
-.vrow:hover::before,.vrow:focus-within::before{width:100%}
-.vrow .n{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--blue-lt);padding-top:.9em}
-.vrow h3{font:300 clamp(32px,4.4vw,68px)/1.02 var(--serif);letter-spacing:-.03em;color:#fff;transition:color .3s,transform .4s ease}
-.vrow p{font:400 15px/1.55 var(--sans);color:var(--text-d);padding-top:.6em;opacity:.55;transition:opacity .3s}
-.vrow:hover h3{transform:translateX(10px)}.vrow:hover p,.vrow:focus-within p{opacity:1}
-
-/* ---------------- team ---------------- */
-.team{background:var(--chalk)}
-.team-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,3vw,56px) clamp(16px,2.2vw,36px);margin-top:clamp(28px,3.4vw,48px)}
-.team-grid h2{grid-column:1/span 5;font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.032em;position:sticky;top:110px;align-self:start}
-.story{grid-column:7/span 6;display:grid;gap:24px}
-.story p{font:300 clamp(21px,1.9vw,27px)/1.5 var(--serif);color:#222733;letter-spacing:-.008em}
-.signoff{display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;margin-top:18px;padding-top:26px;border-top:1px solid #C4CAD7}
-.sig .nm{display:block;font:300 28px/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
-.sig .rl{display:block;font:400 15px/1.45 var(--sans);color:var(--muted);margin-top:6px;max-width:30ch}
-.sig a{display:inline-block;margin-top:10px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-deep);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
-.team .cta-row{margin-top:22px}
-
-/* ---------------- cta + footer ---------------- */
-.cta{position:relative;overflow:hidden;isolation:isolate;padding:clamp(110px,14vw,220px) 0}
-.cta::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,8,12,.9) 0%,rgba(6,8,12,.55) 40%,rgba(6,8,12,0) 70%)}
-.cta .wrap{position:relative;z-index:2}
-.cta h2{font-size:clamp(44px,7vw,108px);line-height:.98;letter-spacing:-.04em;font-weight:300;max-width:11em;margin:22px 0 clamp(20px,2.4vw,32px)}
-.cta .lead{max-width:34ch;margin-bottom:clamp(26px,3vw,40px)}
-footer{background:var(--ink);color:var(--muted-d);border-top:1px solid var(--line-d)}
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-top:34px;padding-bottom:40px;font:400 13px/1.4 var(--mono);letter-spacing:.04em}
-.foot img{height:22px;width:auto;display:block}
-.foot .links{display:flex;gap:28px;flex-wrap:wrap}
-.foot a{color:var(--muted-d);text-decoration:none;transition:color .15s}.foot a:hover{color:#fff}
-
-/* ---------------- reveal ---------------- */
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
-
-/* ---------------- product page ---------------- */
-.p-hero{position:relative;background:var(--ink);color:var(--text-d);overflow:hidden;isolation:isolate;padding:clamp(150px,18vw,240px) 0 clamp(70px,9vw,128px)}
-.p-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,8,12,.92) 0%,rgba(6,8,12,.6) 45%,rgba(6,8,12,0) 75%)}
-.p-hero .wrap{position:relative;z-index:2}
-.p-hero h1{font-size:clamp(44px,7vw,108px);line-height:.98;letter-spacing:-.04em;font-weight:300;max-width:11em;color:#fff;margin:22px 0 clamp(20px,2.4vw,32px)}
-.p-hero h1 em{font-style:italic;color:var(--blue-lt)}
-.p-hero .lead{max-width:42ch}
-.p-hero .hero-actions{margin-top:36px}
-.pp{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,4vw,64px) clamp(16px,2.2vw,36px);align-items:start}
-.pp-text{grid-column:1/span 5;position:sticky;top:112px}
-.pp-text h2{font-size:clamp(36px,4.2vw,62px);line-height:1.02;letter-spacing:-.032em;margin:20px 0 20px}
-.pp-text .t{font:400 17px/1.6 var(--sans);color:var(--text);max-width:40ch}
-.dark .pp-text .t{color:var(--text-d)}
-.pp-stage{grid-column:7/span 6}
-.pp.rev .pp-text{grid-column:8/span 5;order:2}.pp.rev .pp-stage{grid-column:1/span 6;order:1}
-.pp-stage .plate{background:var(--ink-2)}
-.dark .pp-stage .plate{background:var(--ink-3)}
-.rc{border:1px solid var(--line-d);padding:18px}
-.rc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.rc-btn{font:500 13px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:15px 12px;border:1px solid var(--line-d2);background:transparent;color:#D4D9E4;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.rc-btn:hover{background:#151C2C}.rc-btn[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
-.rc-out{position:relative;min-height:140px;border:1px dashed var(--line-d2);padding:18px}
-.rc-empty,.rc-run{font:400 13px/1.5 var(--mono);color:var(--muted-d);display:flex;align-items:center;gap:12px;min-height:100px}
-.rc-run::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #3A4560;border-top-color:var(--blue);animation:spin .8s linear infinite;flex:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-.rc-res{min-height:100px;font:400 15px/1.6 var(--sans)}
-.rc-out.ok{background:rgba(43,203,138,.07);border:1px solid rgba(43,203,138,.5)}.rc-out.bad{background:rgba(255,107,94,.07);border:1px solid rgba(255,107,94,.5)}
-.rc-res b{display:block;font:500 15px/1.3 var(--sans);margin-bottom:5px}.rc-res.ok{color:#BFF3DB}.rc-res.ok b{color:var(--green)}.rc-res.bad{color:#FFD2CD}.rc-res.bad b{color:var(--red)}
-.rc-res ul{margin:10px 0 0;padding-left:18px;font:400 13px/1.6 var(--mono)}
-.rc-empty[hidden],.rc-run[hidden],.rc-res[hidden]{display:none}
-.est{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,4vw,64px) clamp(16px,2.2vw,36px);margin-top:clamp(36px,4.4vw,64px);align-items:stretch}
-.est-in{grid-column:1/span 6;display:grid;gap:28px;align-content:start}
-.est-in label{display:block;font:500 15px/1.3 var(--sans);color:var(--ink)}
-.est-in label b{float:right;font:500 13px var(--mono)}
-.est-in input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;display:block;margin-top:6px;cursor:grab}
-.est-in input[type=range]::-webkit-slider-runnable-track{height:1px;background:#8E96AA}
-.est-in input[type=range]::-moz-range-track{height:1px;background:#8E96AA}
-.est-in input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);border:0;margin-top:-11px;box-shadow:0 0 0 6px rgba(6,8,12,.12)}
-.est-in input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:0;box-shadow:0 0 0 6px rgba(6,8,12,.12)}
-.est-out{grid-column:8/span 5;background:var(--ink);color:#fff;padding:clamp(28px,3.4vw,48px);display:grid;gap:22px;align-content:center;position:relative}
-.est-out::before,.est-out::after{content:"+";position:absolute;font:400 13px/1 var(--mono);color:#8892A8}
-.est-out::before{left:-8px;top:-10px}.est-out::after{right:-8px;bottom:-9px}
-.est-out .big{font:300 clamp(64px,7vw,108px)/1 var(--serif);letter-spacing:-.04em}
-.est-out .big small{font:400 15px var(--sans);letter-spacing:0;color:var(--muted-d);margin-left:12px}
-.est-out .row{display:flex;gap:36px;flex-wrap:wrap}
-.est-out .row b{display:block;font:300 36px/1.1 var(--serif);letter-spacing:-.02em}.est-out .row span{font:400 13px var(--sans);color:var(--muted-d)}
-.est-out p{font:400 11px/1.6 var(--mono);color:#7C859A}
-
-/* ---------------- careers ---------------- */
-.join{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,5vw,80px) clamp(16px,2.2vw,36px);align-items:start}
-.join .copy{grid-column:1/span 6}
-.join h1{font-size:clamp(44px,6vw,92px);line-height:.98;letter-spacing:-.04em;font-weight:300;color:#fff;margin:22px 0 clamp(20px,2.4vw,32px)}
-.jcard{grid-column:8/span 5;background:#fff;color:var(--ink);padding:clamp(22px,3vw,40px);position:relative}
-.jcard::before,.jcard::after{content:"+";position:absolute;font:400 13px/1 var(--mono);color:#8892A8}.jcard::before{left:-8px;top:-10px}.jcard::after{right:-8px;bottom:-9px}
-.jcard form{display:grid;gap:18px}
-.jcard label{display:block;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:#4A5163}
-.jcard input,.jcard textarea{width:100%;font:400 15px var(--sans);padding:14px 14px;border:1px solid #C8CEDA;border-radius:0;background:#F7F8FB;color:var(--ink)}
-.jcard textarea{min-height:130px;resize:vertical}
-.jcard input:focus,.jcard textarea:focus{border-color:var(--blue-deep);background:#fff;outline:2px solid rgba(42,80,230,.25);outline-offset:0}
-.jcard .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.jcard .status{font:400 15px var(--sans);color:var(--muted);min-height:20px}
-.jcard .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.jcard .btn{justify-self:start;background:var(--ink);color:#fff}.jcard .btn:hover{background:var(--blue-deep)}
-
-/* ---------------- responsive ---------------- */
-@media (max-width:1100px){
-  .pgrid{grid-template-columns:repeat(2,1fr)}
-  .pgrid .plate:nth-child(2),.pgrid .plate:nth-child(4){margin-top:0}
-  .pgrid .plate:nth-child(even){margin-top:28px}
-}
-@media (max-width:960px){
-  .nav ul,.nav .btn.book{display:none}
-  .menu-btn{display:inline-flex}
-  .mnav{display:block;position:absolute;left:0;right:0;top:68px;background:var(--ink);border-bottom:1px solid var(--line-d);padding:6px var(--pad) 22px}
-  .mnav[hidden]{display:none}
-  .mnav a{display:block;padding:16px 0;font:400 22px/1.2 var(--serif);color:#fff;text-decoration:none;border-bottom:1px solid var(--line-d)}
-  .mnav .btn{margin-top:18px;display:inline-flex;font:500 15px/1 var(--sans);border-bottom:0;padding:16px 24px;color:var(--ink)}
-  .head h2,.head .lead,.why-copy,.why-stage,.team-grid h2,.story,.pp-text,.pp-stage,.pp.rev .pp-text,.pp.rev .pp-stage,.est-in,.est-out,.join .copy,.jcard{grid-column:1/-1}
-  .head .lead{padding-bottom:0}
-  .pp-text,.team-grid h2{position:static}
-  .pp.rev .pp-text,.pp.rev .pp-stage{order:0}
-  .roles-grid{grid-template-columns:1fr}
-  .role,.role+.role{padding:32px 0 8px;border-left:0}.role+.role{border-top:1px solid #C4CAD7}
-  .vrow{grid-template-columns:44px 1fr}
-  .vrow p{grid-column:2;opacity:1;padding-top:0}
-  .vrow:hover h3{transform:none}
-  /* steps stack */
-  .steps{height:auto}
-  .steps-stick{position:static;height:auto;display:block}
-  .steps-grid{display:block}
-  .steps-vis{display:none}
-  .steps-list{padding-left:40px}
-  .steps-list .track{display:none}
-  .step{opacity:1;padding:0 0 56px}
-  .step::before{left:-40px;top:8px}
-  .step.m-on::before{background:var(--blue);border-color:var(--blue)}
-  .step:not(:last-child)::after{content:"";position:absolute;left:-34px;top:30px;bottom:-6px;width:1px;background:repeating-linear-gradient(to bottom,#3A4560 0 4px,transparent 4px 9px)}
-  .step p{max-width:none}
-  .vis-m{display:block;margin-top:22px}
-  .vis-m .plate{height:auto}
-  .pat-top{grid-template-columns:1fr}
-  .cap-cols{grid-template-columns:1fr}
-  .hero::before{background:linear-gradient(0deg,rgba(6,8,12,.95) 0%,rgba(6,8,12,.55) 55%,rgba(6,8,12,.2) 100%)}
-  .cta::before{background:linear-gradient(0deg,rgba(6,8,12,.9),rgba(6,8,12,.4))}
-  .p-hero::before{background:linear-gradient(0deg,rgba(6,8,12,.9),rgba(6,8,12,.35))}
-  .est-out{margin-top:8px}
-  .hero-bar .hint{display:none}
-}
-@media (max-width:640px){
-  .sheet{transform:none}
-  .pgrid{grid-template-columns:1fr}
-  .pgrid .plate:nth-child(even){margin-top:0}
-  .tr{grid-template-columns:84px 1fr 44px 48px}
-  .stats3{grid-template-columns:1fr}.stats3 div+div{border-left:0;border-top:1px solid var(--line-d)}
-  .jcard .two{grid-template-columns:1fr}
-  .q-row{grid-template-columns:24px 1fr}.q-row .mm{grid-column:2;text-align:left}.q-body{padding-left:16px}
-  .rc-btns{grid-template-columns:1fr}
-  .hero h1{font-size:clamp(40px,12vw,64px)}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .reveal,.vis.on,.pgrid .plate{opacity:1!important;transform:none!important}
-  .bub,.new,.theme,.ev .it,.instr,.tl,.tag,.frow i,.frow b,.p-ten .mk,.stamp{opacity:1!important;transform:none!important}
-  .old{background-size:100% 1.5px!important}
-  .tr .bar::after,.g-ops i::after,.ba .t::after{width:var(--w)!important}
-  .chart .p{stroke-dashoffset:0!important}.chart .dm,.chart .vl{opacity:1!important}
-  .clmap circle{transform:translate(var(--tx),var(--ty))!important}.clmap .ring,.clmap text{opacity:1!important}
-  }
-
-
-/* ============ round 3: smaller titles, lighter problem cards, AI chat, Excel, short "Why" ============ */
-.sec{padding:clamp(72px,8.6vw,128px) 0}
-.head h2{grid-column:1/span 7;font-size:clamp(28px,3.3vw,46px);line-height:1.08;letter-spacing:-.028em}
-.head.solo h2{grid-column:1/-1;max-width:20em}
-.head .lead{grid-column:9/span 4}
-.hero h1{font-size:clamp(34px,4.9vw,70px);line-height:1.04;letter-spacing:-.032em;max-width:14em;font-weight:400}
-.hero h1 em{font-weight:400}
-.hero-in{padding-top:120px}
-.hero .lead{font-size:17px;max-width:46ch}
-.problem-foot{font:300 clamp(20px,2.2vw,30px)/1.25 var(--serif);letter-spacing:-.015em;max-width:26em;margin-top:clamp(40px,5vw,72px)}
-.step h3{font-size:clamp(22px,2vw,30px);line-height:1.1;letter-spacing:-.018em;font-weight:400}
-.step p{font-size:15px}
-.role h3{font-size:clamp(26px,2.4vw,34px);line-height:1.05;letter-spacing:-.025em;font-weight:400;margin:14px 0 14px}
-.role p{font-size:15px}
-.vrow{padding:clamp(22px,2.6vw,36px) 0}
-.vrow h3{font-size:clamp(22px,2.4vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:400}
-.team-grid h2{font-size:clamp(28px,3.3vw,46px);line-height:1.06;letter-spacing:-.028em}
-.story p{font-size:17px;line-height:1.6;font-weight:400;color:#2A303D}
-.sig .nm{font-size:22px}
-.cta{padding:clamp(88px,10vw,150px) 0}
-.cta h2{font-size:clamp(32px,4vw,58px);line-height:1.04;letter-spacing:-.032em;font-weight:400}
-.p-hero{padding:clamp(130px,15vw,200px) 0 clamp(60px,7vw,100px)}
-.p-hero h1{font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.032em;font-weight:400}
-.pp-text h2{font-size:clamp(26px,2.9vw,40px);line-height:1.08;letter-spacing:-.026em}
-.join h1{font-size:clamp(32px,4.2vw,56px);line-height:1.04;letter-spacing:-.03em;font-weight:400}
-.q-head b{font-size:24px}.route h4{font-size:clamp(20px,1.8vw,24px)}.ba .n{font-size:24px}
-.stat b{font-size:36px}.stats3 b{font-size:30px}.frow s,.frow b{font-size:36px}
-.est-out .big{font-size:clamp(48px,5vw,76px)}.est-out .row b{font-size:30px}
-.hero-bar .by{gap:6px 18px}
-
-/* --- problem: soft animated cards --- */
-.pcards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,22px);align-items:stretch}
-.pc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
-.live .pc,.pcards.live .pc{opacity:1;transform:none}
-.pc:nth-child(2){transition-delay:.12s}.pc:nth-child(3){transition-delay:.24s}.pc:nth-child(4){transition-delay:.36s}
-.pc-viz{position:relative;height:244px;background:#F3F5F9;border-bottom:1px solid var(--line);padding:16px;overflow:hidden}
-.pc-cap{padding:16px 18px 20px;font:500 15px/1.45 var(--sans);color:var(--ink)}
-.pc-cap .n{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--blue-deep);margin-bottom:8px}
-.pc .tag{right:14px;top:14px;background:#FDE8E6;color:#B42318;border-color:#F2B8B1}
-.pc .tag.ok{background:#E3F6EC;color:#0E7A4B;border-color:#A6E0C4}
-.xl-pill{position:relative;height:24px;margin-bottom:12px;font:500 13px/24px var(--sans);color:#5A6378}
-.xl-pill span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;padding:0 11px;height:24px;border-radius:99px;background:#fff;border:1px solid #DDE2EC;white-space:nowrap}
-.xl-pill .p1 i{width:10px;height:10px;border:2px solid #C7CFDF;border-top-color:var(--blue-deep);border-radius:50%;animation:spin .8s linear infinite}
-.xl-pill .p2{color:#0E7A4B;opacity:0}
-.live .xl-pill .p1{animation:fo .3s ease 2.2s forwards}.live .xl-pill .p2{animation:fi .3s ease 2.3s forwards}
-@keyframes fo{to{opacity:0}}@keyframes fi{to{opacity:1}}
-.xl{background:#fff;border:1px solid #CDD3E0;font:400 13px/1 var(--sans);color:#2C3342}
-.xl-row{display:grid;grid-template-columns:16px 1.7fr 1fr 1fr 1fr}
-.xl-row>span{padding:5px 6px;border-right:1px solid #E3E7EF;border-bottom:1px solid #E3E7EF;white-space:nowrap;overflow:hidden;min-height:22px}
-.xl-row:last-child>span{border-bottom:0}
-.xl-cols>span,.xl-row .rn{background:#EEF1F6;color:#7A8398;text-align:center;font-size:13px;padding:5px 0}
-.xl-row.hd .c{font-weight:600;background:#F6F8FB}
-.xl .c{opacity:0;transform:translateY(3px);transition:opacity .25s ease calc(var(--k)*70ms + .3s),transform .25s ease calc(var(--k)*70ms + .3s),background .4s ease 2.3s,color .4s ease 2.3s}
-.live .xl .c{opacity:1;transform:none}
-.live .xl-row.hot .c:not(:nth-child(2)){background:#FDE8E6;color:#B42318;font-weight:600}
-.xfix{display:grid;gap:12px;position:relative;padding-top:32px}
-.fbar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #CDD3E0;padding:9px 11px;font:400 13px var(--mono)}
-.fbar .fx{color:#7A8398;font-style:italic;border-right:1px solid #E3E7EF;padding-right:10px}
-.ftxt{position:relative;display:inline-block;min-width:64px;height:17px}
-.ftxt b{position:absolute;left:0;top:0;font-weight:500;line-height:17px}
-.ftxt .o{color:#B42318}.live .ftxt .o{animation:fo .2s ease 1s forwards}
-.ftxt .n{color:#0E7A4B;opacity:0;overflow:hidden;white-space:nowrap;width:0}
-.live .ftxt .n{animation:typ2 .5s steps(2) 1.25s forwards}
-@keyframes typ2{from{opacity:1;width:0}to{opacity:1;width:3ch}}
-.ftxt .caret{position:absolute;left:3ch;top:1px;width:1.5px;height:15px;background:var(--blue-deep);opacity:0}
-.live .ftxt .caret{animation:blink 1s steps(2) 1s 3}
-@keyframes blink{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
-.xl-mini{display:grid;grid-template-columns:1fr 78px;border:1px solid #CDD3E0;background:#fff}
-.xl-mini .lab{padding:11px 11px;font:500 13px var(--sans);color:#2C3342;border-right:1px solid #E3E7EF}
-.xl-mini .val{position:relative;display:grid;place-items:center;font:600 15px var(--sans)}
-.xl-mini .val s{text-decoration:none;color:#B42318;position:relative;transition:opacity .3s ease 1.6s}
-.xl-mini .val s::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:1.5px;background:#B42318;transform:scaleX(0);transform-origin:left;transition:transform .4s ease .6s}
-.live .xl-mini .val s::after{transform:scaleX(1)}.live .xl-mini .val s{opacity:0}
-.xl-mini .val b{position:absolute;inset:0;display:grid;place-items:center;color:#0E7A4B;background:#E3F6EC;opacity:0;transition:opacity .3s ease 1.7s}
-.live .xl-mini .val b{opacity:1}
-.xten{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.xten .dots{position:absolute;inset:0}
-.xten .dots i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--blue-deep);opacity:0}
-.live .xten .dots i{animation:conv 2.4s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--k)*70ms + .2s)}
-@keyframes conv{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(1)}85%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
-.xten .big{position:relative;font:300 56px/1 var(--serif);color:var(--ink);letter-spacing:-.03em;opacity:0;transform:scale(.8);transition:opacity .4s ease 2.2s,transform .45s cubic-bezier(.2,1.3,.3,1) 2.2s}
-.xten small{position:relative;font:400 13px var(--sans);color:#5A6378;margin-top:6px;opacity:0;transition:opacity .4s ease 2.5s}
-.live .xten .big,.live .xten small{opacity:1;transform:none}
-
-/* --- AI chat (re-prompts) --- */
-.chat{display:flex;flex-direction:column;height:100%;font:400 13px/1.4 var(--sans)}
-.chat-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid var(--cl-line)}
-.chat .who{display:flex;align-items:center;gap:8px;font:600 13px var(--sans)}
-.av{display:inline-block;width:18px;height:18px;border-radius:50%;border:1.5px dashed var(--blue);position:relative;flex:none}
-.av::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--blue)}
-.rp{position:relative;height:20px;min-width:104px}
-.rp b{position:absolute;right:0;top:0;font:500 11px/20px var(--mono);letter-spacing:.03em;padding:0 9px;border-radius:99px;opacity:0;white-space:nowrap}
-.live .rp b:nth-child(1){animation:sw1 6s linear both}.live .rp b:nth-child(2){animation:sw2 6s linear both}.live .rp b:nth-child(3){animation:sw3 6s linear both}
-@keyframes sw1{0%,4%{opacity:0}5%,29.5%{opacity:1}30%,100%{opacity:0}}
-@keyframes sw2{0%,29.5%{opacity:0}30%,53%{opacity:1}53.5%,100%{opacity:0}}
-@keyframes sw3{0%,53%{opacity:0}53.5%,100%{opacity:1}}
-.chat-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%)}
-.msg{display:flex;gap:8px;align-items:flex-start;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s ease var(--t),opacity .35s ease var(--t)}
-.live .msg{max-height:80px;opacity:1}
-.msg p{margin:0;padding:8px 12px;border-radius:14px;max-width:88%}
-.msg.u{justify-content:flex-end}.msg.u p{border-bottom-right-radius:4px}
-.msg.a p{padding:2px 0 0;max-width:none}
-.typing{display:flex;gap:8px;align-items:center;max-height:0;opacity:0;overflow:hidden}
-.live .typing{animation:typ .8s ease both;animation-delay:var(--t)}
-@keyframes typ{0%{max-height:0;opacity:0}8%{max-height:28px;opacity:1}88%{max-height:28px;opacity:1}100%{max-height:0;opacity:0}}
-.typing span{display:flex;gap:3px;padding:7px 9px;border-radius:10px}
-.typing span i{width:5px;height:5px;border-radius:50%;background:#9AA3B8;animation:bounce 1s ease-in-out infinite}
-.typing span i:nth-child(2){animation-delay:.15s}.typing span i:nth-child(3){animation-delay:.3s}
-@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-3px);opacity:1}}
-.chat-in{margin-top:9px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--cl-line);border-radius:12px;padding:8px 10px;font:400 13px var(--sans);color:var(--cl-mute)}
-.chat-in .send{width:18px;height:18px;border-radius:50%;background:var(--blue-deep);position:relative;flex:none}
-.chat-in .send::after{content:"";position:absolute;left:6px;top:6px;width:6px;height:6px;border-top:1.6px solid #fff;border-right:1.6px solid #fff;transform:rotate(-45deg)}
-.chat.lt{--cl-line:#DDE2EC;--cl-mute:#8A92A6;color:#1B2030}
-.chat.lt .msg.u p{background:#E3E8F2;color:#1B2030}.chat.lt .chat-in{background:#fff}
-.chat.lt .rp b{background:#E3EAFF;color:var(--blue-deep)}.chat.lt .typing span{background:#E7EBF3}
-.chat.dk{--cl-line:#242D42;--cl-mute:#7C859A;color:#DCE1EC}
-.chat.dk .msg.u p{background:#1B2338;color:#EEF1F8}.chat.dk .chat-in{background:#0E1320}
-.chat.dk .rp b{background:rgba(77,124,255,.18);color:var(--blue-lt)}.chat.dk .typing span{background:#182033}
-
-/* --- short "Why Farfield" --- */
-.why{padding:clamp(56px,6.4vw,92px) 0}
-.why-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px clamp(16px,2.2vw,36px);align-items:center;margin-top:clamp(24px,3vw,40px)}
-.why-copy{grid-column:1/span 7}
-.why-copy h2{font-size:clamp(28px,3.4vw,48px);line-height:1.06;letter-spacing:-.03em;font-weight:400}
-.why-copy .lead{margin-top:18px;max-width:40ch}
-.why-ring{grid-column:9/span 4;justify-self:center;width:100%;max-width:300px}
-.why-ring svg{width:100%;height:auto;display:block}
-.ring-caps{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font:400 13px/1.3 var(--sans);color:#DCE5FF}
-.ring-caps b{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:5px}
-.rg{animation:pulse 4s ease-in-out infinite;animation-delay:calc(var(--i)*.32s)}
-@keyframes pulse{0%,100%{opacity:.4}40%{opacity:1}}
-
-/* --- concise visuals for the home steps --- */
-.h-capture .tags{margin-bottom:0}
-.h-capture .chat{height:200px}
-.edit-chip{display:flex;align-items:center;gap:10px;margin-top:16px;border:1px solid var(--line-d);padding:10px 12px;font:400 13px var(--sans);color:#D4D9E4;flex-wrap:wrap}
-.edit-chip em{font-style:normal;color:var(--muted-d)}.edit-chip s{color:var(--red)}.edit-chip b{color:var(--green);font-weight:500}.edit-chip i{font-style:normal;color:var(--muted-d)}
-.h-patterns .hp{padding:18px 0;border-top:1px solid var(--line-d)}
-.hp-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.hp-top b{font:400 clamp(20px,1.8vw,26px)/1.2 var(--serif);color:#fff;letter-spacing:-.01em}
-.hp-top em{font:500 13px var(--mono);font-style:normal;color:var(--blue-lt)}
-.hp>span{display:block;font:400 13px var(--sans);color:var(--muted-d);margin:5px 0 14px}
-.hp .bar{height:4px;background:#1A2132;position:relative;overflow:hidden}
-.hp .bar::after{content:"";position:absolute;inset:0;width:0;background:var(--blue);transition:width 1s ease .3s}
-.live .hp .bar::after{width:var(--w)}
-.h-verify .tl{padding:16px 18px;align-items:center}.h-verify .tl b{font:500 15px/1.3 var(--sans);margin:0}
-@media (max-width:1100px){.pcards{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:960px){.head h2,.why-copy{grid-column:1/-1}.why-ring{grid-column:1/-1;max-width:260px}.head .lead{grid-column:1/-1}}
-@media (max-width:640px){.pcards{grid-template-columns:1fr}.hero h1{font-size:clamp(32px,9.4vw,46px)}}
-@media (prefers-reduced-motion:reduce){
-  .pc,.msg,.xl .c,.xl-pill .p2,.ftxt .n,.xl-mini .val b,.xten .big,.xten small{opacity:1!important;transform:none!important;max-height:none!important}
-  .msg{max-height:80px!important}.typing,.xl-pill .p1,.xl-mini .val s,.ftxt .o,.xten .dots{display:none}
-  .xl-row.hot .c:not(:nth-child(2)){background:#FDE8E6;color:#B42318}.ftxt .n{width:3ch!important}.rp b:nth-child(3){opacity:1!important}.rp b:nth-child(1),.rp b:nth-child(2){display:none}
-}
-
-.msg,.typing,.chat-top,.chat-in{flex-shrink:0}
-
-.xl-row{grid-template-columns:16px 2.2fr .9fr .9fr .9fr}
-.xfix{padding-top:42px}
-/* step pictures hug their content instead of stretching to a tall frame */
-.vis{display:flex;align-items:center}
-.vis .plate{height:auto;width:100%;flex:none}
-.vis .plate-body{flex:none;overflow:visible}
-
-.doc-title{flex-wrap:wrap}.doc-title span:last-child{white-space:nowrap}
-
-
-/* ============ round 4: calmer heads, simple problem cards, simple 1-2-3, team points ============ */
-.head{display:block}
-.head h2{max-width:18em}
-.head.solo h2{max-width:20em}
-.head .lead{margin-top:22px;max-width:50ch;padding-bottom:0}
-.pc-viz{height:214px}
-.ms{background:#fff;border:1px solid #CDD3E0;font:400 13px/1 var(--sans);color:#2C3342;margin-top:34px}
-.ms-row{display:grid;grid-template-columns:1.9fr 1fr 1fr}
-.ms-row>span{padding:10px 11px;border-right:1px solid #E3E7EF;border-bottom:1px solid #E3E7EF;white-space:nowrap;overflow:hidden}
-.ms-row>span:last-child{border-right:0}.ms-row:last-child>span{border-bottom:0}
-.ms-row.hd .c{font-weight:600;background:#F6F8FB}
-.ms .c{opacity:0;transform:translateY(3px);transition:opacity .25s ease calc(var(--k)*80ms + .3s),transform .25s ease calc(var(--k)*80ms + .3s),background .4s ease 1.8s,color .4s ease 1.8s}
-.live .ms .c{opacity:1;transform:none}
-.live .ms-row.hot .c:not(:first-child){background:#FDE8E6;color:#B42318;font-weight:600}
-.chat.lite{height:100%}
-.rp.lone{position:absolute;right:14px;top:12px;z-index:2}
-.rp.lone b{background:#E3EAFF;color:var(--blue-deep)}
-.sf{display:grid;gap:14px;padding-top:46px;justify-items:start}
-.sf .fl{font:500 13px var(--sans);color:#5A6378}
-.frow2{display:flex;align-items:center;gap:14px}
-.frow2 s{text-decoration:none;position:relative;font:300 46px/1 var(--serif);color:#B42318;letter-spacing:-.03em}
-.frow2 s::after{content:"";position:absolute;left:-4px;right:-4px;top:54%;height:2px;background:#B42318;transform:scaleX(0);transform-origin:left;transition:transform .5s ease .5s}
-.live .frow2 s::after{transform:scaleX(1)}
-.frow2 i{font-style:normal;color:#8A92A6;opacity:0;transition:opacity .3s ease 1s}
-.frow2 b{font:300 46px/1 var(--serif);color:#0E7A4B;letter-spacing:-.03em;opacity:0;transform:translateX(-8px);transition:opacity .4s ease 1.1s,transform .4s ease 1.1s}
-.live .frow2 i,.live .frow2 b{opacity:1;transform:none}
-/* simple 1, 2, 3 laid out across */
-.hear-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(36px,4.4vw,60px);border-top:1px solid var(--line-d2)}
-.hc{position:relative;padding:30px clamp(18px,2.4vw,36px) 6px 0}
-.hc+.hc{padding-left:clamp(18px,2.4vw,36px);border-left:1px solid var(--line-d2)}
-.hc::before{content:"";position:absolute;top:-1px;left:0;width:36px;height:2px;background:var(--blue)}
-.hc+.hc::before{left:clamp(18px,2.4vw,36px)}
-.hc .n{display:block;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--blue-lt);margin-bottom:14px}
-.hc h3{font:400 clamp(20px,1.9vw,26px)/1.2 var(--serif);color:#fff;letter-spacing:-.012em;margin-bottom:12px}
-.hc p{font:400 15px/1.55 var(--sans);color:var(--text-d)}
-/* team: the three points sit under the title */
-.team{background:var(--chalk-2)}
-.team-l{grid-column:1/span 5;position:sticky;top:110px;align-self:start}
-.team-l h2{font-size:clamp(28px,3.3vw,46px);line-height:1.06;letter-spacing:-.028em}
-.whyus{margin-top:clamp(28px,3vw,44px);border-top:1px solid #BFC5D2}
-.whyus>div{padding:22px 0;border-bottom:1px solid #BFC5D2}
-.whyus h3{font:400 clamp(20px,1.8vw,24px)/1.2 var(--serif);letter-spacing:-.012em;color:var(--ink);margin-bottom:8px}
-.whyus p{font:400 15px/1.55 var(--sans);color:var(--text)}
-@media (max-width:960px){
-  .team-l{grid-column:1/-1;position:static}
-  .hear-grid{grid-template-columns:1fr}
-  .hc,.hc+.hc{padding:26px 0 6px;border-left:0}.hc+.hc{border-top:1px solid var(--line-d2)}.hc+.hc::before{left:0}
-}
-@media (prefers-reduced-motion:reduce){
-  .ms .c,.frow2 i,.frow2 b{opacity:1!important;transform:none!important}
-  .ms-row.hot .c:not(:first-child){background:#FDE8E6;color:#B42318}
-  .frow2 s::after{transform:scaleX(1)!important}
-}
-
-/* left rail: ticks only on narrower screens so labels never sit on top of content */
-.rail a span{display:none}
-.rail a:hover span{display:inline}
-@media (min-width:1600px){.rail a.on span{display:inline}}
-
-
-/* ============ round 5: compact problem section, quieter "conversations" header, seamless Why ============ */
-.problem{padding:clamp(56px,6vw,88px) 0}
-.problem .head{margin-top:clamp(20px,2.4vw,32px)}
-.problem .head h2{font-size:clamp(26px,2.8vw,40px);line-height:1.08;max-width:22em}
-.problem .head .lead{font-size:17px;margin-top:14px;max-width:60ch}
-.pcards{margin-top:clamp(26px,3vw,40px)}
-.pc-viz{height:176px;padding:14px}
-.pc-cap{padding:13px 16px 16px;font:500 15px/1.4 var(--sans)}
-.pc-cap .n{display:inline;margin:0 9px 0 0;font-size:13px}
-.problem-foot{font:400 clamp(16px,1.35vw,19px)/1.45 var(--serif);letter-spacing:-.005em;max-width:none;margin-top:clamp(22px,2.6vw,34px);color:var(--ink)}
-@media (min-width:1180px){.problem-foot{white-space:nowrap}}
-.sk{display:grid;gap:8px;margin-top:30px}
-.sk-row{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px;align-items:center;background:#fff;border:1px solid #D5DAE6;padding:0 11px;height:30px}
-.sk-row i{display:block;height:8px;background:#DCE1EC;border-radius:2px;transform:scaleX(0);transform-origin:left}
-.live .sk-row i{animation:grow .5s ease both}
-.live .sk-row:nth-child(1) i{animation-delay:.3s}.live .sk-row:nth-child(2) i{animation-delay:.7s}.live .sk-row:nth-child(4) i{animation-delay:1.5s}
-@keyframes grow{to{transform:scaleX(1)}}
-.sk-row.hot{transition:background .4s ease 2.2s,border-color .4s ease 2.2s}
-.sk-row.hot .t,.sk-row.hot b{opacity:0;font:500 13px var(--sans);color:#2C3342;white-space:nowrap}
-.sk-row.hot b{font-weight:600}
-.live .sk-row.hot .t,.live .sk-row.hot b{opacity:1;transition:opacity .35s ease 1.1s}
-.live .sk-row.hot{background:#FDE8E6;border-color:#F2B8B1}
-.live .sk-row.hot b{color:#B42318;transition:opacity .35s ease 1.1s,color .4s ease 2.2s}
-.sfs{display:grid;place-items:center;height:100%}
-.pc .tag{top:12px;right:12px}
-.xten .big{font-size:48px}
-/* "From our conversations": the three points lead */
-.voices{padding:clamp(52px,6vw,88px) 0}
-.voices .head{margin-top:clamp(18px,2.2vw,28px)}
-.voices .head h2{font-size:clamp(20px,1.9vw,27px);line-height:1.2;letter-spacing:-.015em;color:#C9CFDC}
-.voices .head .lead{font-size:15px;margin-top:8px;color:var(--muted-d)}
-.voices .hear-grid{margin-top:clamp(22px,2.6vw,34px)}
-.voices .hc{padding-top:28px}
-.voices .hc h3{font-size:clamp(26px,2.7vw,38px);line-height:1.1;letter-spacing:-.022em;margin-bottom:14px;color:#fff}
-.voices .hc p{font-size:15px;color:#C4CAD7}
-/* Why Farfield: dark, with a soft glow behind the rings, so the page flows through it */
-.why{background:radial-gradient(52% 130% at 86% 50%,rgba(42,80,230,.5) 0%,rgba(42,80,230,0) 72%),var(--ink);padding:clamp(48px,5.4vw,80px) 0}
-.why-copy{grid-column:1/span 9}
-.why-copy .lead{max-width:none;margin-top:14px}
-.why-ring{grid-column:10/span 3;max-width:240px}
-@media (min-width:1100px){.why-copy .lead{white-space:nowrap;font-size:17px}}
-@media (max-width:960px){.why-copy,.why-ring{grid-column:1/-1}.why-ring{max-width:240px}}
-/* what the percentages mean */
-.g-cap{font:500 11px/1.3 var(--mono)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d)!important;display:block!important;margin-bottom:2px}
-.tr-note{margin-top:8px;font:400 13px/1.4 var(--sans);color:var(--muted-d)}
-.g-ops{gap:9px}
-
-.chat.lite{padding-top:28px}
-.sec.dark.why{background:radial-gradient(56% 140% at 86% 50%,rgba(42,80,230,.55) 0%,rgba(42,80,230,.18) 45%,rgba(42,80,230,0) 75%),var(--ink)}
-
-.sec.dark.why{background:radial-gradient(ellipse 52% 54% at 86% 50%,rgba(42,80,230,.5) 0%,rgba(42,80,230,.16) 55%,rgba(42,80,230,0) 100%),var(--ink)}
-
-.live .sk-row:nth-child(1) i{animation-delay:.4s}.live .sk-row:nth-child(3) i{animation-delay:1.5s}
-.sk{margin-top:36px}
-
-
-/* ============ round 6: faded-white team names, one-line lead, one voice for small text, no cursor ring ============ */
-.hero-bar{display:block}
-.hero-bar .by{display:flex;align-items:center;gap:clamp(20px,3.4vw,56px);flex-wrap:wrap;width:100%}
-.hero-bar .by>span{flex:none;font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(237,239,244,.42)}
-.hero-bar .logos{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px clamp(24px,3.4vw,56px);flex-wrap:wrap}
-.hero-bar .logos b{font:500 clamp(17px,1.6vw,23px)/1 var(--sans);letter-spacing:-.015em;text-transform:none;color:rgba(237,239,244,.5);white-space:nowrap;transition:color .3s ease}
-.hero-bar .logos b:hover{color:rgba(237,239,244,.85)}
-@media (max-width:760px){.hero-bar .logos{justify-content:flex-start;gap:10px 28px}.hero-bar .by>span{flex-basis:100%}}
-.lead{text-wrap:balance}
-@media (min-width:900px){.problem .head .lead{max-width:none;white-space:nowrap}}
-.problem-foot{font:400 17px/1.55 var(--sans);letter-spacing:0;color:var(--text)}
-.problem-foot span{color:inherit}
-.vis.rs,.vis.rs *,.vis-m.rs,.vis-m.rs *{transition:none!important;animation:none!important}
-
-
-/* ============ round 7: real logos in faded white, a lighter Why that bleeds in and out ============ */
-.hero-bar .logos{align-items:center}
-.hero-bar .logos img{display:block;width:auto;max-width:none;opacity:.5;transition:opacity .3s ease;-webkit-user-drag:none;user-select:none}
-.hero-bar .logos img:hover{opacity:.85}
-.lg-citadel{height:22px}.lg-goldman{height:36px}.lg-nvidia{height:24px}.lg-penn{height:40px}
-@media (max-width:760px){.lg-citadel{height:17px}.lg-goldman{height:28px}.lg-nvidia{height:19px}.lg-penn{height:32px}}
-/* Why Farfield: starts and ends in the page's black, and swells to a lighter navy in the middle so it bleeds in and out */
-.sec.dark.why{background:
-  radial-gradient(ellipse 58% 78% at 84% 50%,rgba(66,110,245,.46) 0%,rgba(66,110,245,.14) 55%,rgba(66,110,245,0) 100%),
-  linear-gradient(180deg,#06080C 0%,#0B1A55 32%,#112A86 55%,#0B1A55 78%,#06080C 100%);margin-top:-1px}
-
-.sec.dark.why{background:
-  radial-gradient(ellipse 58% 50% at 84% 50%,rgba(66,110,245,.46) 0%,rgba(66,110,245,.14) 58%,rgba(66,110,245,0) 100%),
-  linear-gradient(180deg,#06080C 0%,#0B1A55 32%,#112A86 55%,#0B1A55 78%,#06080C 100%)}
-.lg-penn{height:46px}
-@media (max-width:760px){.lg-penn{height:36px}}
-
-.why-ring{max-width:270px}.ring-caps>div{white-space:nowrap}
-@media (max-width:960px){.why-ring{max-width:270px}}
-
-/* logos sit together, left-aligned after the label */
-.hero-bar .logos{flex:none;justify-content:flex-start;gap:14px clamp(36px,4.6vw,68px)}
-
-
-/* ============ round 8: readable numbered labels, one heading size, a tighter roles section ============ */
-:root{--h:clamp(27px,2.6vw,38px);--h3:clamp(21px,1.8vw,26px)}
-/* numbered section labels and index numbers */
-.label{font-size:15px;letter-spacing:.12em;gap:18px;color:var(--text)}
-.dark .label{color:#B9C0D0}.blue .label{color:#DCE5FF}
-.label b{font-size:15px;font-weight:600}
-.step .num,.hc .n,.pc-cap .n{font-size:13px;font-weight:600;letter-spacing:.1em}
-.role .k{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--text)}
-/* one size for every main heading, one for every sub-heading */
-.hero h1,.head h2,.problem .head h2,.voices .head h2,.why-copy h2,.team-l h2,.team-grid h2,.cta h2,.p-hero h1,.pp-text h2,.join h1{
-  font-size:var(--h);line-height:1.12;letter-spacing:-.025em;font-weight:400}
-.hero h1{max-width:24em}
-.voices .head h2{color:#fff}
-.head h2{max-width:22em}
-.step h3,.role h3,.hc h3,.voices .hc h3,.whyus h3,.vrow h3{font-size:var(--h3);line-height:1.18;letter-spacing:-.015em;font-weight:400}
-/* roles: condensed */
-.roles{padding:clamp(48px,5.4vw,80px) 0}
-.roles .head{margin-top:clamp(16px,2vw,26px)}
-.roles-grid{margin-top:clamp(22px,2.6vw,34px)}
-.role{padding-top:clamp(20px,2.2vw,28px);padding-bottom:clamp(16px,1.8vw,24px)}
-.role h3{margin:10px 0 8px}
-.role p{max-width:34ch}
-.role .plate{margin-top:clamp(16px,1.8vw,22px);height:168px}
-
-.role{display:flex;flex-direction:column}
-.role p{margin-bottom:clamp(14px,1.6vw,20px)}
-.role .plate{margin-top:auto}
-
-
-/* ============ round 9: bigger hero headline (only), two-line hero paragraph, light-grey Why Farfield ============ */
-.hero h1{font-size:clamp(29px,3vw,44px);max-width:26em}
-.hero .lead{max-width:min(100%,800px)}
-.sec.why.lgrey{position:relative;z-index:2;color:var(--ink);padding:clamp(48px,5.4vw,80px) 0;
-  background:radial-gradient(ellipse 50% 50% at 84% 50%,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 100%),#D7DAE1}
-/* soft bleed: the grey fades in from the black above and back out into the black below */
-.why.lgrey::before,.why.lgrey::after{content:"";position:absolute;left:0;right:0;height:clamp(40px,4.4vw,64px);pointer-events:none}
-.why.lgrey::before{top:calc(-1 * clamp(40px,4.4vw,64px));background:linear-gradient(to bottom,rgba(215,218,225,0),#D7DAE1)}
-.why.lgrey::after{bottom:calc(-1 * clamp(40px,4.4vw,64px));background:linear-gradient(to top,rgba(215,218,225,0),#D7DAE1)}
-.why.lgrey .wrap{position:relative;z-index:3}
-.why.lgrey h2{color:var(--ink)}
-.why.lgrey .lead{color:#3A4152}
-.why.lgrey .label{color:#3A4152}.why.lgrey .label b{color:var(--blue-deep)}
-.why.lgrey .ring-caps{color:#3A4152}.why.lgrey .ring-caps b{color:var(--ink)}
-
-.hero h1{max-width:20em;text-wrap:balance}
-/* a longer, eased bleed in and out of the grey */
-:root{--bleed:clamp(56px,7.6vw,112px)}
-.why.lgrey::before,.why.lgrey::after{height:var(--bleed)}
-.why.lgrey::before{top:calc(-1 * var(--bleed));background:linear-gradient(to bottom,rgba(215,218,225,0) 0%,rgba(215,218,225,.07) 22%,rgba(215,218,225,.26) 46%,rgba(215,218,225,.6) 72%,#D7DAE1 100%)}
-.why.lgrey::after{bottom:calc(-1 * var(--bleed));background:linear-gradient(to top,rgba(215,218,225,0) 0%,rgba(215,218,225,.07) 22%,rgba(215,218,225,.26) 46%,rgba(215,218,225,.6) 72%,#D7DAE1 100%)}
-.sec.voices{padding-bottom:calc(var(--bleed) + 8px)}
-
-.sec.why.lgrey{overflow:visible}
-
-.sec.why.lgrey{overflow-x:clip;overflow-y:visible}
-@media (max-width:1180px){.why-copy,.why-ring{grid-column:1/-1}.why-ring{justify-self:start;max-width:270px}}
-
-
-/* ============ round 10: Why Farfield back on plain black with logo-coloured rings; hero headline a touch higher ============ */
-.sec.dark.why{background:var(--ink);margin-top:0;overflow:hidden}
-.sec.voices{padding-bottom:clamp(52px,6vw,88px)}
-.hero .lead{margin-top:clamp(30px,3.4vw,50px)}
-
-
-/* ============ round 11: the labelled ring graphic is back, with leader lines to the right ============ */
-.dg-b{font:600 19px var(--mono);letter-spacing:.14em;fill:#8EA2FF}
-.dg-s{font:400 23px var(--serif);fill:#fff}
-.why-ring svg{overflow:visible}
-@media (min-width:900px){
-  .why-copy{grid-column:1/span 5}
-  .why-copy .lead{white-space:normal;max-width:34ch;font-size:17px;text-wrap:balance}
-  .why-ring{grid-column:6/span 7;justify-self:end;width:100%;max-width:640px}
-  .fd-m{display:none!important}
-}
-@media (max-width:899px){
-  .fd-l{display:none}
-  .why-copy,.why-ring{grid-column:1/-1}
-  .why-ring{justify-self:start;max-width:300px}
-  .why-copy .lead{white-space:normal;max-width:none}
-}
-
-@media (min-width:900px){.why-ring{max-width:580px}.why-copy .lead{max-width:46ch}}
-</style>
-<link rel="stylesheet" href="assets/beige.css">
-<link rel="stylesheet" href="assets/poc.css">
+<meta property="og:title" content="Product | Farfield"><meta property="og:description" content="How Farfield captures the corrections employees make after AI, groups them, proposes fixes and tracks whether they hold."><meta property="og:type" content="website"><meta property="og:image" content="https://withfarfield.com/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/farfield.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap nav-in"><a class="logo" href="index.html" aria-label="Farfield home"><img src="lockup_light.png" alt="Farfield" width="144" height="24"></a><ul><li><a href="index.html#how" >How it works</a></li><li><a href="product.html" aria-current="page">Product</a></li><li><a href="index.html#team" >Team</a></li><li><a href="team.html" >Careers</a></li><li><a href="#contact">Contact</a></li></ul><a class="btn sm book" href="index.html#contact">Apply for the pilot<span class="arr" aria-hidden="true">&rarr;</span></a><button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button></div><div class="mnav" id="mnav" hidden><a href="index.html#how">How it works</a><a href="product.html">Product</a><a href="index.html#team">Team</a><a href="team.html">Careers</a><a href="#contact">Contact</a><a class="btn " href="index.html#contact">Apply for the pilot<span class="arr" aria-hidden="true">&rarr;</span></a></div></header>
-<main id="main">
-
-<section class="p-hero"><canvas class="field-cv" id="pField" aria-hidden="true"></canvas><div class="wrap">
-  <div class="label">Product</div>
-  <h1>From a fix nobody sees to a fix that holds.</h1>
-  <p class="lead">Farfield sits beside the tools your team already uses, captures what employees change after AI responds, and turns it into fixes you can verify.</p>
-  <div class="hero-actions"><a class="btn " href="https://calendar.app.google/Xvj6nB62QJjd9f3v9" target="_blank" rel="noopener">Apply for the pilot<span class="arr" aria-hidden="true">&rarr;</span></a></div>
-</div></section><section class="sec chalk" id="evidence"><div class="wrap"><div class="pp"><div class="pp-text reveal"><div class="label">One workspace</div><h2>Everyone looks at the same evidence.</h2><p class="t">Operations, data, and engineering review the same recurring patterns, the same instances, and the same before-and-after.</p></div><div class="pp-stage reveal"><figure class="plate "><figcaption class="plate-head"><span class="ft">Fixes</span><span class="sd">Sample data</span></figcaption><div class="plate-body"><div class="q-head"><b>Fix queue</b><span>Open patterns, ranked by human time lost and routed to whoever can fix them.</span></div><div class="q-item open"><div class="q-row"><span class="rank">1</span><div class="tt"><b>Required content is being left out or misexplained</b><em>Client Update Agent · Instruction change</em></div><div class="mm"><b>287 min</b><em>65 corrections</em></div></div><div class="q-body"><div class="lbl">Proposed instruction</div><p>Before drafting, check the economic calendar for every same-day and next-day data release, central bank event and major earnings report, and include them in the summary. When explaining why a market moved, state a cause only if the data or a cited source supports it.</p><div class="acts"><span class="act p">Approve change</span><span class="act">Copy instruction</span></div></div></div><div class="q-item"><div class="q-row"><span class="rank">2</span><div class="tt"><b>Source lines keep going missing</b><em>Market Summary Agent · Instruction change</em></div><div class="mm"><b>142 min</b><em>31 corrections</em></div></div></div><div class="q-item"><div class="q-row"><span class="rank">3</span><div class="tt"><b>Terminology changes between drafts</b><em>Earnings Note Agent · Engineering ticket</em></div><div class="mm"><b>96 min</b><em>24 corrections</em></div></div></div></div></figure></div></div></div></section><section class="sec" id="capture"><div class="wrap"><div class="pp rev"><div class="pp-text reveal"><div class="label">Capture</div><h2>Nothing extra for employees to do.</h2><p class="t">Re-prompts and edits are captured as people work in AI chat tools, Excel, PowerPoint, Word, and email, each linked to the workflow it belongs to.</p></div><div class="pp-stage reveal"><figure class="plate "><figcaption class="plate-head"><span class="ft">Capture</span><span class="sd">Sample data</span></figcaption><div class="plate-body"><div class="v-capture"><div class="lbl">Captured in</div><div class="tags"><span>AI chat tools</span><span>Excel</span><span>PowerPoint</span><span>Word</span><span>Email</span></div><div class="cap-cols"><div><div class="lbl">Re-prompts, counted and timed</div><div class="chat lt"><div class="chat-top"><span class="who"><i class="av"></i>Assistant</span><span class="rp"><b>Re-prompt &times;1</b><b>Re-prompt &times;2</b><b>Re-prompt &times;3</b></span></div><div class="chat-body"><div class="msg u" style="--t:0.3s"><p>Fix the growth rate</p></div><div class="typing" style="--t:0.8s"><i class="av"></i><span><i></i><i></i><i></i></span></div><div class="msg a" style="--t:1.5s"><i class="av"></i><p>Growth set to 12%.</p></div><div class="msg u" style="--t:1.8s"><p>Still wrong. Recheck the source</p></div><div class="typing" style="--t:2.2s"><i class="av"></i><span><i></i><i></i><i></i></span></div><div class="msg a" style="--t:3.0s"><i class="av"></i><p>Rechecked. Growth is 12%.</p></div><div class="msg u" style="--t:3.2s"><p>Use the latest figure</p></div><div class="typing" style="--t:3.7s"><i class="av"></i><span><i></i><i></i><i></i></span></div><div class="msg a" style="--t:4.4s"><i class="av"></i><p>Latest figure applied: 12%.</p></div></div><div class="chat-in"><span>Message Assistant…</span><i class="send" aria-hidden="true"></i></div></div></div><div><div class="sheet"><div class="doc-title"><span>weekly_compliance_summary.docx</span><span>5 changes</span></div><p class="rl"><span class="loc">Paragraph 12</span><span class="old" style="--d:1.2s">This disclosure is provided for information.</span> <span class="new" style="--d:1.2s">This summary does not constitute investment advice.</span></p><p class="rl"><span class="loc">Paragraph 20</span><span class="old" style="--d:1.8s">The policy was reviewed in March.</span> <span class="new" style="--d:1.8s">The policy was reviewed on 14 March 2026.</span></p><div class="margin-note">9 min (estimated), saved 41 min after the AI’s version</div></div></div></div></div></div></figure></div></div></div></section><section class="sec chalk" id="patterns"><div class="wrap"><div class="pp"><div class="pp-text reveal"><div class="label">Find patterns</div><h2>See what keeps repeating.</h2><p class="t">Corrections are clustered across employees and teams into recurring failure patterns, ranked by frequency and the time each one costs.</p></div><div class="pp-stage reveal"><figure class="plate "><figcaption class="plate-head"><span class="ft">Patterns</span><span class="sd">Sample data</span></figcaption><div class="plate-body"><div class="v-patterns"><div class="pat-top"><svg class="clmap" viewBox="0 0 280 190" role="img" aria-label="Corrections clustering into recurring themes"><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:56px;--sy:132px;--tx:57px;--ty:74px;--k:0"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:28px;--sy:49px;--tx:81px;--ty:64px;--k:1"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:155px;--sy:155px;--tx:55px;--ty:69px;--k:2"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:170px;--sy:58px;--tx:75px;--ty:82px;--k:3"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:249px;--sy:45px;--tx:58px;--ty:57px;--k:4"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:14px;--sy:56px;--tx:78px;--ty:75px;--k:5"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:126px;--sy:20px;--tx:85px;--ty:80px;--k:6"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:56px;--sy:73px;--tx:69px;--ty:67px;--k:7"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:159px;--sy:32px;--tx:89px;--ty:68px;--k:8"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:104px;--sy:161px;--tx:62px;--ty:58px;--k:9"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:265px;--sy:122px;--tx:71px;--ty:71px;--k:10"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:190px;--sy:109px;--tx:66px;--ty:69px;--k:11"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:46px;--sy:16px;--tx:73px;--ty:78px;--k:12"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:15px;--sy:165px;--tx:82px;--ty:72px;--k:13"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:192px;--sy:174px;--tx:53px;--ty:77px;--k:14"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:16px;--sy:118px;--tx:55px;--ty:68px;--k:15"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:135px;--sy:134px;--tx:174px;--ty:56px;--k:16"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:93px;--sy:180px;--tx:181px;--ty:58px;--k:17"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:30px;--sy:103px;--tx:210px;--ty:56px;--k:18"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:202px;--sy:163px;--tx:199px;--ty:42px;--k:19"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:202px;--sy:130px;--tx:187px;--ty:64px;--k:20"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:216px;--sy:166px;--tx:189px;--ty:60px;--k:21"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:101px;--sy:126px;--tx:191px;--ty:45px;--k:22"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:244px;--sy:158px;--tx:196px;--ty:47px;--k:23"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:118px;--sy:144px;--tx:207px;--ty:51px;--k:24"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:235px;--sy:107px;--tx:198px;--ty:56px;--k:25"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:172px;--sy:75px;--tx:201px;--ty:49px;--k:26"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:161px;--sy:114px;--tx:201px;--ty:55px;--k:27"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:31px;--sy:119px;--tx:164px;--ty:147px;--k:28"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:268px;--sy:160px;--tx:152px;--ty:131px;--k:29"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:199px;--sy:76px;--tx:159px;--ty:145px;--k:30"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:201px;--sy:109px;--tx:167px;--ty:136px;--k:31"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:125px;--sy:153px;--tx:156px;--ty:146px;--k:32"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:32px;--sy:138px;--tx:153px;--ty:142px;--k:33"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:18px;--sy:112px;--tx:152px;--ty:133px;--k:34"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:135px;--sy:49px;--tx:139px;--ty:136px;--k:35"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:192px;--sy:95px;--tx:156px;--ty:155px;--k:36"/><circle class="hit" r="3.0" cx="0" cy="0" style="--sx:170px;--sy:166px;--tx:160px;--ty:151px;--k:37"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:40px;--sy:82px;--tx:40px;--ty:82px;--k:38"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:65px;--sy:56px;--tx:65px;--ty:56px;--k:39"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:262px;--sy:147px;--tx:262px;--ty:147px;--k:40"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:89px;--sy:160px;--tx:89px;--ty:160px;--k:41"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:65px;--sy:77px;--tx:65px;--ty:77px;--k:42"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:232px;--sy:119px;--tx:232px;--ty:119px;--k:43"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:36px;--sy:178px;--tx:36px;--ty:178px;--k:44"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:65px;--sy:54px;--tx:65px;--ty:54px;--k:45"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:211px;--sy:66px;--tx:211px;--ty:66px;--k:46"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:87px;--sy:22px;--tx:87px;--ty:22px;--k:47"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:33px;--sy:109px;--tx:33px;--ty:109px;--k:48"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:73px;--sy:112px;--tx:73px;--ty:112px;--k:49"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:107px;--sy:87px;--tx:107px;--ty:87px;--k:50"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:259px;--sy:92px;--tx:259px;--ty:92px;--k:51"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:159px;--sy:157px;--tx:159px;--ty:157px;--k:52"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:58px;--sy:36px;--tx:58px;--ty:36px;--k:53"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:246px;--sy:149px;--tx:246px;--ty:149px;--k:54"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:75px;--sy:42px;--tx:75px;--ty:42px;--k:55"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:202px;--sy:170px;--tx:202px;--ty:170px;--k:56"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:61px;--sy:172px;--tx:61px;--ty:172px;--k:57"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:239px;--sy:113px;--tx:239px;--ty:113px;--k:58"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:120px;--sy:28px;--tx:120px;--ty:28px;--k:59"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:20px;--sy:174px;--tx:20px;--ty:174px;--k:60"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:72px;--sy:130px;--tx:72px;--ty:130px;--k:61"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:77px;--sy:150px;--tx:77px;--ty:150px;--k:62"/><circle class="noise" r="1.9" cx="0" cy="0" style="--sx:165px;--sy:60px;--tx:165px;--ty:60px;--k:63"/><circle class="ring" cx="70" cy="70" r="34"/><text x="70" y="122" text-anchor="middle">REQUIRED WORDING</text><circle class="ring" cx="190" cy="56" r="34"/><text x="190" y="108" text-anchor="middle">FIGURES</text><circle class="ring" cx="150" cy="140" r="34"/><text x="150" y="192" text-anchor="middle">CALENDAR</text></svg><div class="teamrows"><div class="tr h"><span>Team</span><span>Hours a week fixing</span><span>Hours</span><span>Change</span></div><div class="tr"><span>Research</span><span class="bar" style="--w:100%"></span><b>12 h</b><em>&minus;40%</em></div><div class="tr"><span>Compliance</span><span class="bar" style="--w:46%"></span><b>5.5 h</b><em>&minus;70%</em></div><div class="tr"><span>Client Service</span><span class="bar" style="--w:32%"></span><b>3.8 h</b><em>&minus;59%</em></div><div class="tr-note">Change in weekly rework hours vs. the first four weeks</div></div></div><div class="lbl" style="margin-top:20px">Recurring themes</div><div class="theme"><div><b>Figures look wrong, recheck them</b><span>20 times by 5 people</span></div><em>41.8 min</em></div><div class="theme"><div><b>Calendar events left out</b><span>15 times by 5 people</span></div><em>32.3 min</em></div></div></div></figure></div></div></div></section><section class="sec" id="missing"><div class="wrap"><div class="pp rev"><div class="pp-text reveal"><div class="label">Reveal what AI is missing</div><h2>Turn a pattern into a fix someone can approve.</h2><p class="t">Each pattern becomes a proposed fix: an instruction change a team lead can approve, or an engineering ticket with the evidence attached.</p></div><div class="pp-stage reveal"><figure class="plate "><figcaption class="plate-head"><span class="ft">Fix ticket</span><span class="sd">Sample data</span></figcaption><div class="plate-body"><div class="fv"><div class="seg" role="tablist" aria-label="Fix route"><button type="button" role="tab" aria-selected="true" data-route="0">Instruction change</button><button type="button" role="tab" aria-selected="false" data-route="1">Engineering ticket</button></div><div class="route" data-r="0"><div class="meta">Client Update Agent · 287 min · 65 corrections</div><h4>Required content is being left out or misexplained.</h4><div class="instr">Before drafting, check the economic calendar for every same-day and next-day data release, central bank event and major earnings report, and include them in the summary. When explaining why a market moved, state a cause only if the data or a cited source supports it.<small>Proposed instruction. Evidence: 65 corrections, about 287 minutes of human cleanup.</small></div><div class="acts"><span class="act p approve"><span class="l1">Approve change</span><span class="l2">Approved &#10003;</span></span><span class="act">Copy instruction</span></div></div><div class="route" data-r="1" hidden><div class="meta">Client Update Agent · 287 min · 65 corrections</div><h4>Connect the economic calendar to the Client Update Agent.</h4><div class="ev"><div class="it"><small>Instance 1</small><span class="a">AI: “Treasuries were little changed ahead of fresh data.”</span><br><span class="e">Edited: “…ahead of the 8:30 a.m. ET CPI release.”</span></div><div class="it"><small>Instance 2</small><span class="a">AI: “Markets await this week’s events.”</span><br><span class="e">Edited: “Markets await Wednesday’s FOMC minutes.”</span></div><div class="it"><small>Instance 3</small><span class="a">AI: “No major releases today.”</span><br><span class="e">Edited: “Retail sales and PPI are due at 8:30 a.m. ET.”</span></div></div></div></div></div></figure></div></div></div></section><section class="sec chalk" id="verify"><div class="wrap"><div class="pp"><div class="pp-text reveal"><div class="label">Test before it ships</div><h2>A fix that works stays fixed.</h2><p class="t">Every fix is backtested against historical corrections. Changes that would reintroduce a corrected error fail the release check.</p></div><div class="pp-stage reveal"><figure class="plate "><figcaption class="plate-head"><span class="ft">Release check</span><span class="sd">Sample data</span></figcaption><div class="plate-body"><div class="stats3"><div><b>1,368</b><span>corrections captured</span></div><div><b>14</b><span>fixes rolled out</span></div><div><b>17</b><span>automatic checks written</span></div></div><div class="rc"><div class="lbl">Release check · Client Update Agent</div><div class="rc-btns"><button type="button" class="rc-btn" data-rc="safe" aria-pressed="false">Simulate a safe change</button><button type="button" class="rc-btn" data-rc="risky" aria-pressed="false">Simulate an unsafe change</button></div><div class="rc-out" id="rc-out" aria-live="polite"><div class="rc-empty">Select a candidate change to replay against historical corrections.</div><div class="rc-run" hidden>Replaying 17 historical corrections…</div><div class="rc-res" hidden></div></div></div></div></figure></div></div></div></section><section class="sec" id="monitor"><div class="wrap"><div class="pp rev"><div class="pp-text reveal"><div class="label">Watch whether rework falls</div><h2>Know what each fix changed.</h2><p class="t">After a fix goes live, Farfield tracks how often drafts needed it before and after, and when the target was reached.</p></div><div class="pp-stage reveal"><figure class="plate "><figcaption class="plate-head"><span class="ft">Results</span><span class="sd">Sample data</span></figcaption><div class="plate-body"><div class="v-monitor"><div class="ba"><div><b>Economic releases left out of the market summary</b><div class="s">Market Summary Agent</div></div><div class="n"><span class="x">17%</span><i>&rarr;</i><span class="y">12%</span></div><div class="t" style="--w:30%"></div></div><div class="ba"><div><b>Credit shorthand left unexplained</b><div class="s">Market Summary Agent</div></div><div class="n"><span class="x">11%</span><i>&rarr;</i><span class="y">3%</span></div><div class="t" style="--w:73%"></div></div><div class="ba"><div><b>Hype words in market commentary</b><div class="s">Market Summary Agent</div></div><div class="n"><span class="x">4%</span><i>&rarr;</i><span class="y">2%</span></div><div class="t" style="--w:50%"></div></div><div class="chart"><div class="chart-head"><b>Hours a week spent fixing AI output</b><span>Diamonds: a fix went live</span></div><svg viewBox="0 0 760 206" role="img" aria-label="Hours a week spent fixing AI output falling from 12 to 4.5 as fixes go live"><line x1="44" x2="730" y1="172.0" y2="172.0" stroke="#ECEEF3"/><text x="36" y="176.0" text-anchor="end">0</text><line x1="44" x2="730" y1="118.4" y2="118.4" stroke="#ECEEF3"/><text x="36" y="122.4" text-anchor="end">5</text><line x1="44" x2="730" y1="64.9" y2="64.9" stroke="#ECEEF3"/><text x="36" y="68.9" text-anchor="end">10</text><line class="tg" x1="44" x2="730" y1="107.7" y2="107.7"/><text x="730" y="101.7" text-anchor="end" style="fill:#2F5BE0">Target 6 h</text><line class="vl" style="--k:0" x1="215.5" y1="26" x2="215.5" y2="172"/><path class="dm" style="--k:0" d="M215.5 12 l6 6 l-6 6 l-6 -6 z"/><line class="vl" style="--k:1" x1="387.0" y1="26" x2="387.0" y2="172"/><path class="dm" style="--k:1" d="M387.0 12 l6 6 l-6 6 l-6 -6 z"/><line class="vl" style="--k:2" x1="444.2" y1="26" x2="444.2" y2="172"/><path class="dm" style="--k:2" d="M444.2 12 l6 6 l-6 6 l-6 -6 z"/><line class="vl" style="--k:3" x1="501.3" y1="26" x2="501.3" y2="172"/><path class="dm" style="--k:3" d="M501.3 12 l6 6 l-6 6 l-6 -6 z"/><line class="vl" style="--k:4" x1="558.5" y1="26" x2="558.5" y2="172"/><path class="dm" style="--k:4" d="M558.5 12 l6 6 l-6 6 l-6 -6 z"/><line class="vl" style="--k:5" x1="615.7" y1="26" x2="615.7" y2="172"/><path class="dm" style="--k:5" d="M615.7 12 l6 6 l-6 6 l-6 -6 z"/><path class="p" style="--len:702" d="M44.0 43.4 L101.2 45.6 L158.3 48.8 L215.5 60.6 L272.7 67.0 L329.8 84.1 L387.0 86.3 L444.2 99.1 L501.3 106.6 L558.5 112.0 L615.7 117.4 L672.8 120.6 L730.0 123.8"/><text x="44.0" y="194" text-anchor="middle">Week 1</text><text x="272.7" y="194" text-anchor="middle">Week 5</text><text x="501.3" y="194" text-anchor="middle">Week 9</text><text x="740.0" y="194" text-anchor="end">Week 13</text></svg><div class="stat"><b>12 h &rarr; 4.5 h</b><span>a week</span><em>&minus;62%</em></div></div></div></div></figure></div></div></div></section>
-<section class="sec cta"><canvas class="field-cv" id="ctaField" aria-hidden="true"></canvas><div class="ff-pop" data-pop><button type="button" class="ff-pop-btn" aria-expanded="false" aria-controls="ffpop-1" aria-describedby="ffpop-1"><span class="vh">About the name Farfield</span></button><div class="ff-pop-tip" id="ffpop-1" role="tooltip" hidden>Farfield: AI is built in the lab but tested in the field, where work is far more fragmented.</div></div>
-  <div class="wrap reveal"><div class="label reveal">Get started</div><h2>See what your employees are already fixing.</h2><p class="lead">A short walkthrough of how Farfield turns quiet fixes into fixes that hold.</p><a class="btn " href="https://calendar.app.google/Xvj6nB62QJjd9f3v9" target="_blank" rel="noopener">Apply for the pilot<span class="arr" aria-hidden="true">&rarr;</span></a></div></section>
-<section class="sec contact" id="contact"><div class="wrap"><div class="contact-in reveal"><h2>Contact us</h2><div class="contact-row"><a class="mail" href="mailto:contact@withfarfield.com">contact@withfarfield.com</a><a class="btn" href="https://calendar.app.google/Xvj6nB62QJjd9f3v9" target="_blank" rel="noopener">Apply for the pilot<span class="arr" aria-hidden="true">&rarr;</span></a></div></div></div></section>
+<header class="nav"><div class="nav-in"><a class="logo" href="index.html" aria-label="Farfield home"><img src="lockup_light.png" alt="Farfield" width="132" height="22"></a>
+<ul class="links"><li><a href="product.html" aria-current="page">Product</a></li><li><a href="team.html">Team</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul>
+<span class="sp"></span><a class="btn book" href="contact.html">Apply for the pilot<span class="arr" aria-hidden="true">&rarr;</span></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button></div>
+<div class="mnav" id="mnav" hidden><a href="index.html">Home</a><a href="product.html">Product</a><a href="team.html">Team</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a class="btn" href="contact.html">Apply for the pilot<span class="arr" aria-hidden="true">&rarr;</span></a></div></header>
+<main>
+<section class="phero"><canvas class="field-cv" id="heroField" aria-hidden="true"></canvas><div class="wrap">
+  <div class="label">Product</div><h1>One app that follows AI output wherever it goes</h1>
+  <p>Employees keep working exactly as they do today. Farfield runs in the background with nothing extra to log or report, so the measurement stays accurate and adds no friction.</p>
+</div></section>
+<section id="platform"><div class="wrap">
+  <div class="label">Where it works</div><h2>Pick an app to see what Farfield records there</h2>
+  <div class="plat" id="flow">
+    <div class="pcol"><div class="ph">Where your team works</div><div class="apps"><button class="ap" type="button" data-k="0"><b>ChatGPT</b><small>AI chat</small></button><button class="ap" type="button" data-k="1"><b>Claude</b><small>AI chat</small></button><button class="ap" type="button" data-k="2"><b>Gemini</b><small>AI chat</small></button><button class="ap on" type="button" data-k="3"><b>Gmail</b><small>Email</small></button><button class="ap" type="button" data-k="4"><b>Excel</b><small>Spreadsheet</small></button><button class="ap" type="button" data-k="5"><b>Word</b><small>Document</small></button><button class="ap" type="button" data-k="6"><b>PowerPoint</b><small>Slides</small></button></div></div>
+    <div class="wire" aria-hidden="true"><i></i></div>
+    <div class="pcol"><div class="ph">Farfield on the Mac</div><div class="node">
+      <div class="nk" id="apName">In Gmail</div><p id="apDesc">Compares the draft the AI wrote with the email that was sent, and labels each change.</p><div class="ex" id="apEx"><div class="q">Calloway Foods <del>beat estimates by 4%</del> <ins>came in 1% above consensus</ins></div><div class="res"><span class="tag">Figure or fact</span></div></div></div></div>
+    <div class="wire" aria-hidden="true"><i></i></div>
+    <div class="pcol"><div class="ph">Your team’s view</div><div class="node dash">
+      <div class="dk">Rework this month</div><div class="drow"><b>100 h</b><span>across the research team</span></div><div class="drow"><b>7.7 min</b><span>per research email</span></div>
+      <div class="drow"><b>64%</b><span>from three recurring corrections</span></div></div></div>
+  </div>
+</div></section>
+<section id="how"><div class="scrolly" id="scrolly"><div class="pin"><div class="wrap">
+  <div class="label">How it works</div><h2>From employee corrections to verified fixes</h2>
+  <div class="pgrid">
+    <ol class="tl"><li class="sb" data-i="0" tabindex="0"><span class="tn" aria-hidden="true"></span>
+  <div class="t"><small>01</small>Capture</div><p>Re-prompts in the AI chat, then the edits people make afterwards in Gmail, Excel, Word or PowerPoint.</p><div class="mwin win"><div class="pane" data-title="Capture">
+  <div class="app"><div class="ah"><span>ChatGPT</span><span>visible in chat history</span></div>
+    <div class="bub u s1">Draft a client email on Calloway Foods’ third-quarter results.</div><div class="bub a s2">Calloway Foods beat third-quarter revenue estimates by 4%, a strong quarter driven by pricing. Volume growth held steady at 3%, and management kept f…</div>
+    <div class="bub u s3">That’s too long. Keep it under 50 words.</div><div class="crow"><span class="counted s4">Re-prompt counted as a correction</span></div></div>
+  <div class="cut s5">Chat history ends here. Farfield keeps going.</div>
+  <div class="app s6"><div class="ah"><span>Gmail · draft to client</span><span>edited by hand</span></div>
+    <p class="mail">Calloway <del>Foods beat</del> <ins>Foods’</ins> third-quarter revenue <del>estimates by 4%, a strong quarter driven by pricing.</del> <ins>came in 1% above consensus, broadly in line.</ins> Volume growth held steady at 3%, and management kept full-year guidance. Margins expanded on lower input costs. <ins>We maintain our Hold rating.</ins></p><div class="tags"><span class="tag">Figure or fact</span><span class="tag">Client context</span></div></div></div></div></li><li class="sb" data-i="1" tabindex="0"><span class="tn" aria-hidden="true"></span>
+  <div class="t"><small>02</small>Cluster</div><p>Corrections from across the team, grouped by cause and ranked by the time they cost.</p><div class="mwin win"><div class="pane" data-title="Cluster"><div class="sub2" style="margin-top:0">New corrections from the research team this week</div>
+  <div class="stream"><span class="chip" style="--cd:0.00s"><s>beat estimates by 4%</s> → 1% above consensus</span><span class="chip" style="--cd:0.18s"><s>shares at $41.20</s> → shares at $43.85</span><span class="chip" style="--cd:0.36s"><s>rated Buy</s> → Hold, target $58</span><span class="chip" style="--cd:0.54s"><s>second-quarter margin</s> → third-quarter margin</span></div><div class="sub2">Grouped by cause, ranked by time</div><div class="grp" style="--w:100.0%;--gd:0.90s">
+  <div class="gname"><span class="gr">1</span>Consensus or prices from before the release</div><div class="gbar"><i></i></div>
+  <div class="gnum"><b data-to="38">38</b> h a month · <span data-to="310">310</span> emails</div></div><div class="grp" style="--w:35.3%;--gd:1.15s">
+  <div class="gname"><span class="gr">2</span>Rating or price target missing</div><div class="gbar"><i></i></div>
+  <div class="gnum"><b data-to="14">14</b> h a month · <span data-to="161">161</span> emails</div></div><div class="grp" style="--w:31.4%;--gd:1.40s">
+  <div class="gname"><span class="gr">3</span>Figure from the wrong period</div><div class="gbar"><i></i></div>
+  <div class="gnum"><b data-to="12">12</b> h a month · <span data-to="101">101</span> emails</div></div></div></div></li><li class="sb" data-i="2" tabindex="0"><span class="tn" aria-hidden="true"></span>
+  <div class="t"><small>03</small>Fix</div><p>Each pattern gets a proposed instruction change or engineering ticket, routed to the right owner.</p><div class="mwin win"><div class="pane" data-title="Fix"><div class="tk">
+  <div class="k">Proposed fix for pattern 1</div><h4>Connect the AI to the market data feed</h4>
+  <div class="from">Consensus or prices from before the release · 38 hours a month</div>
+  <div class="kinds"><span>Instruction change</span><span class="on">Engineering ticket</span></div>
+  <div class="evi"><div><span>AI wrote</span><s>beat third-quarter revenue estimates by 4%</s></div><div><span>Edited to</span><u>came in 1% above consensus</u></div><div class="note2">One of about 310 emails this month with the same correction.</div></div>
+  <div class="route"><div><div class="k" style="margin-bottom:4px">Send to</div><div class="sel">Engineering <small>example</small></div></div>
+    <div class="send"><span class="b1">Send to owner</span><span class="b2">Sent to Engineering</span></div></div>
+</div><p class="note2">Owners are examples. Routing follows your setup, and your team makes the change.</p></div></div></li><li class="sb" data-i="3" tabindex="0"><span class="tn" aria-hidden="true"></span>
+  <div class="t"><small>04</small>Verify</div><p>Farfield keeps tracking the workflow to show whether the correction comes back.</p><div class="mwin win"><div class="pane vf" data-title="Verify"><h4>Consensus or prices from before the release</h4><div class="k">Times this correction was made each week, research team</div><svg viewBox="0 0 560 210" role="img" aria-label="Weekly count of this correction over twelve weeks, with the change shipped after week seven">
+<g class="grid"><line x1="34" x2="526" y1="192.0" y2="192.0"/><text x="26" y="196.0">0</text><line x1="34" x2="526" y1="105.0" y2="105.0"/><text x="26" y="109.0">50</text><line x1="34" x2="526" y1="18.0" y2="18.0"/><text x="26" y="22.0">100</text></g><line class="mk" x1="324.7" x2="324.7" y1="12" y2="192"/><text class="mkt" x="330.7" y="24">Change shipped</text>
+<path class="ln" d="M34.0,63.2 L78.7,51.1 L123.5,58.0 L168.2,44.1 L212.9,54.5 L257.6,47.6 L302.4,52.8 L347.1,85.9 L391.8,108.5 L436.5,120.7 L481.3,127.6 L526.0,132.8" pathLength="1"/><circle class="pt" cx="34.0" cy="63.2" r="3" style="--pd:0.25s"/><circle class="pt" cx="78.7" cy="51.1" r="3" style="--pd:0.36s"/><circle class="pt" cx="123.5" cy="58.0" r="3" style="--pd:0.47s"/><circle class="pt" cx="168.2" cy="44.1" r="3" style="--pd:0.58s"/><circle class="pt" cx="212.9" cy="54.5" r="3" style="--pd:0.69s"/><circle class="pt" cx="257.6" cy="47.6" r="3" style="--pd:0.80s"/><circle class="pt" cx="302.4" cy="52.8" r="3" style="--pd:0.91s"/><circle class="pt" cx="347.1" cy="85.9" r="3" style="--pd:1.02s"/><circle class="pt" cx="391.8" cy="108.5" r="3" style="--pd:1.13s"/><circle class="pt" cx="436.5" cy="120.7" r="3" style="--pd:1.24s"/><circle class="pt" cx="481.3" cy="127.6" r="3" style="--pd:1.35s"/><circle class="pt" cx="526.0" cy="132.8" r="3" style="--pd:1.46s"/>
+<text class="ax" x="34.0" y="208">Week 1</text><text class="ax" x="526.0" y="208" text-anchor="end">Week 12</text></svg>
+  <p class="note2">The pattern stays linked to its fix, so the team can see whether the correction keeps coming back.</p></div></div></li></ol>
+    <div class="stickcol" id="stick"><div class="win"><div class="hd"><span>Farfield · <b id="winTitle">Capture</b></span><span>Research update email · sample data</span></div><div class="panes"><div class="pane" data-title="Capture">
+  <div class="app"><div class="ah"><span>ChatGPT</span><span>visible in chat history</span></div>
+    <div class="bub u s1">Draft a client email on Calloway Foods’ third-quarter results.</div><div class="bub a s2">Calloway Foods beat third-quarter revenue estimates by 4%, a strong quarter driven by pricing. Volume growth held steady at 3%, and management kept f…</div>
+    <div class="bub u s3">That’s too long. Keep it under 50 words.</div><div class="crow"><span class="counted s4">Re-prompt counted as a correction</span></div></div>
+  <div class="cut s5">Chat history ends here. Farfield keeps going.</div>
+  <div class="app s6"><div class="ah"><span>Gmail · draft to client</span><span>edited by hand</span></div>
+    <p class="mail">Calloway <del>Foods beat</del> <ins>Foods’</ins> third-quarter revenue <del>estimates by 4%, a strong quarter driven by pricing.</del> <ins>came in 1% above consensus, broadly in line.</ins> Volume growth held steady at 3%, and management kept full-year guidance. Margins expanded on lower input costs. <ins>We maintain our Hold rating.</ins></p><div class="tags"><span class="tag">Figure or fact</span><span class="tag">Client context</span></div></div></div><div class="pane" data-title="Cluster"><div class="sub2" style="margin-top:0">New corrections from the research team this week</div>
+  <div class="stream"><span class="chip" style="--cd:0.00s"><s>beat estimates by 4%</s> → 1% above consensus</span><span class="chip" style="--cd:0.18s"><s>shares at $41.20</s> → shares at $43.85</span><span class="chip" style="--cd:0.36s"><s>rated Buy</s> → Hold, target $58</span><span class="chip" style="--cd:0.54s"><s>second-quarter margin</s> → third-quarter margin</span></div><div class="sub2">Grouped by cause, ranked by time</div><div class="grp" style="--w:100.0%;--gd:0.90s">
+  <div class="gname"><span class="gr">1</span>Consensus or prices from before the release</div><div class="gbar"><i></i></div>
+  <div class="gnum"><b data-to="38">38</b> h a month · <span data-to="310">310</span> emails</div></div><div class="grp" style="--w:35.3%;--gd:1.15s">
+  <div class="gname"><span class="gr">2</span>Rating or price target missing</div><div class="gbar"><i></i></div>
+  <div class="gnum"><b data-to="14">14</b> h a month · <span data-to="161">161</span> emails</div></div><div class="grp" style="--w:31.4%;--gd:1.40s">
+  <div class="gname"><span class="gr">3</span>Figure from the wrong period</div><div class="gbar"><i></i></div>
+  <div class="gnum"><b data-to="12">12</b> h a month · <span data-to="101">101</span> emails</div></div></div><div class="pane" data-title="Fix"><div class="tk">
+  <div class="k">Proposed fix for pattern 1</div><h4>Connect the AI to the market data feed</h4>
+  <div class="from">Consensus or prices from before the release · 38 hours a month</div>
+  <div class="kinds"><span>Instruction change</span><span class="on">Engineering ticket</span></div>
+  <div class="evi"><div><span>AI wrote</span><s>beat third-quarter revenue estimates by 4%</s></div><div><span>Edited to</span><u>came in 1% above consensus</u></div><div class="note2">One of about 310 emails this month with the same correction.</div></div>
+  <div class="route"><div><div class="k" style="margin-bottom:4px">Send to</div><div class="sel">Engineering <small>example</small></div></div>
+    <div class="send"><span class="b1">Send to owner</span><span class="b2">Sent to Engineering</span></div></div>
+</div><p class="note2">Owners are examples. Routing follows your setup, and your team makes the change.</p></div><div class="pane vf" data-title="Verify"><h4>Consensus or prices from before the release</h4><div class="k">Times this correction was made each week, research team</div><svg viewBox="0 0 560 210" role="img" aria-label="Weekly count of this correction over twelve weeks, with the change shipped after week seven">
+<g class="grid"><line x1="34" x2="526" y1="192.0" y2="192.0"/><text x="26" y="196.0">0</text><line x1="34" x2="526" y1="105.0" y2="105.0"/><text x="26" y="109.0">50</text><line x1="34" x2="526" y1="18.0" y2="18.0"/><text x="26" y="22.0">100</text></g><line class="mk" x1="324.7" x2="324.7" y1="12" y2="192"/><text class="mkt" x="330.7" y="24">Change shipped</text>
+<path class="ln" d="M34.0,63.2 L78.7,51.1 L123.5,58.0 L168.2,44.1 L212.9,54.5 L257.6,47.6 L302.4,52.8 L347.1,85.9 L391.8,108.5 L436.5,120.7 L481.3,127.6 L526.0,132.8" pathLength="1"/><circle class="pt" cx="34.0" cy="63.2" r="3" style="--pd:0.25s"/><circle class="pt" cx="78.7" cy="51.1" r="3" style="--pd:0.36s"/><circle class="pt" cx="123.5" cy="58.0" r="3" style="--pd:0.47s"/><circle class="pt" cx="168.2" cy="44.1" r="3" style="--pd:0.58s"/><circle class="pt" cx="212.9" cy="54.5" r="3" style="--pd:0.69s"/><circle class="pt" cx="257.6" cy="47.6" r="3" style="--pd:0.80s"/><circle class="pt" cx="302.4" cy="52.8" r="3" style="--pd:0.91s"/><circle class="pt" cx="347.1" cy="85.9" r="3" style="--pd:1.02s"/><circle class="pt" cx="391.8" cy="108.5" r="3" style="--pd:1.13s"/><circle class="pt" cx="436.5" cy="120.7" r="3" style="--pd:1.24s"/><circle class="pt" cx="481.3" cy="127.6" r="3" style="--pd:1.35s"/><circle class="pt" cx="526.0" cy="132.8" r="3" style="--pd:1.46s"/>
+<text class="ax" x="34.0" y="208">Week 1</text><text class="ax" x="526.0" y="208" text-anchor="end">Week 12</text></svg>
+  <p class="note2">The pattern stays linked to its fix, so the team can see whether the correction keeps coming back.</p></div></div></div></div>
+  </div>
+</div></div></div></section>
+<section id="security"><div class="wrap">
+  <div class="label">Security and access</div><h2>Companies control what Farfield can see</h2>
+  <div class="secg">
+    <div class="seclist">
+      <div><b>A macOS desktop app</b><p>Runs with the Mac’s accessibility permission, granted by each employee.</p></div>
+      <div><b>Approved apps only</b><p>Reads the window in front only when it is an application the company has approved.</p></div>
+      <div><b>Consent first</b><p>Chat reading stays off until each employee opts in. First prompts are never saved.</p></div>
+      <div><b>Configurable wording level</b><p>Each company chooses whether to share themes only, masked wording or full wording.</p></div>
+    </div>
+    <div class="settings" aria-label="Sample company settings">
+      <div class="shd"><b>Company settings</b><span>Sample</span></div>
+      <div class="sblk"><div class="sk2">Apps Farfield may read</div><div class="trs"><div class="tr"><span>ChatGPT</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow ChatGPT"><i></i></button></div><div class="tr"><span>Claude</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Claude"><i></i></button></div><div class="tr"><span>Gemini</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Gemini"><i></i></button></div><div class="tr"><span>Gmail</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Gmail"><i></i></button></div><div class="tr"><span>Excel</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Excel"><i></i></button></div><div class="tr"><span>Word</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow Word"><i></i></button></div><div class="tr"><span>PowerPoint</span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Allow PowerPoint"><i></i></button></div><div class="tr"><span>Slack</span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Allow Slack"><i></i></button></div><div class="tr"><span>Messages</span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Allow Messages"><i></i></button></div></div></div>
+      <div class="sblk"><div class="sk2">Wording shared internally</div>
+        <div class="seg" role="group" aria-label="Wording level"><button type="button" data-w="themes" aria-pressed="false">Themes only</button><button type="button" data-w="masked" aria-pressed="true">Masked</button><button type="button" data-w="full" aria-pressed="false">Full</button></div>
+        <div class="wprev" id="wordPrev">[Company] <del>beat estimates by ▮▮</del> <ins>came in ▮▮ above consensus</ins></div></div>
+      <div class="sblk"><div class="sk2">Chat reading</div><div class="cons">Off until each employee agrees</div></div>
+    </div>
+  </div>
+</div></section>
+<section class="band"><canvas class="field-cv" id="ctaField" aria-hidden="true"></canvas><div class="wrap">
+  <div><div class="label">Pilot cohort</div><h2>We’re running our first pilots with a small design cohort.</h2></div>
+  <div class="cta"><a class="btn lt" href="contact.html">Apply for the pilot</a></div>
+</div></section>
 </main>
-<footer><div class="wrap foot"><img src="lockup_light.png" alt="Farfield" width="132" height="22"><div class="links"><a href="product.html">Product</a><a href="team.html">Careers</a><a href="#contact">Contact</a><a href="https://calendar.app.google/Xvj6nB62QJjd9f3v9" target="_blank" rel="noopener">Apply for the pilot</a></div><div class="copy">© <span id="yr">2026</span> Farfield · San Francisco</div></div></footer>
-<script>(function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear();
-  // mobile menu
-  var mb=document.querySelector('.menu-btn'), mn=document.getElementById('mnav');
-  if(mb&&mn){
-    mb.addEventListener('click',function(){ var open=mn.hidden; mn.hidden=!open; mb.setAttribute('aria-expanded',open?'true':'false'); });
-    mn.addEventListener('click',function(e){ if(e.target.closest('a')){ mn.hidden=true; mb.setAttribute('aria-expanded','false'); } });
-  }
-  // reveal on scroll; .live switches on in-view animations
-  var els=[].slice.call(document.querySelectorAll('.reveal'));
-  if('IntersectionObserver' in window&&!reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in','live'); io.unobserve(e.target); } });},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
-    els.forEach(function(el){ io.observe(el); });
-  } else { els.forEach(function(el){ el.classList.add('in','live'); }); }
-  // instruction change / engineering ticket toggle
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-route]'); if(!b) return;
-    var box=b.closest('.fv'); if(!box) return;
-    var k=+b.getAttribute('data-route');
-    [].forEach.call(box.querySelectorAll('[data-route]'),function(x){ x.setAttribute('aria-selected',(+x.getAttribute('data-route')===k)?'true':'false'); });
-    [].forEach.call(box.querySelectorAll('.route'),function(r){ r.hidden=(+r.getAttribute('data-r')!==k); });
-    var host=box.closest('.plate')||box; host.classList.remove('live'); void host.offsetWidth; host.classList.add('live');
-  });
-  // left rail: where you are
-  var rail=document.querySelector('.rail');
-  if(rail&&'IntersectionObserver' in window){
-    var links=[].slice.call(rail.querySelectorAll('a')), map={};
-    links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
-    var ro=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){ a.classList.remove('on'); }); var a=map[e.target.id]; if(a) a.classList.add('on'); } }); },{rootMargin:'-45% 0px -50% 0px'});
-    Object.keys(map).forEach(function(id){ var s=document.getElementById(id); if(s) ro.observe(s); });
-  }
-})();
-</script>
-<script>/* ===== Signal field: thousands of short marks that follow a field around a center, like iron filings.
-   The pointer bends them, a click sends a wave, rings drift outward on their own, and `order` scrambles them. ===== */
-(function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TAU=6.283185307;
-  function hash(i,j){ var h=Math.sin(i*127.1+j*311.7)*43758.5453; return h-Math.floor(h); }
-
-  function Field(cv,o){
-    var ctx=cv.getContext('2d'); if(!ctx) return null;
-    var host=o.host||cv.parentElement;
-    var W=0,H=0,dpr=1,gap=o.gap,cols=0,rows=0,cx=0,cy=0,maxR=1,len=o.len;
-    var t=0,prev=0,raf=0,visible=true,orderT=0,order=0,nextAmbient=2.5;
-    var P={x:0,y:0,s:0,target:0}, rip=[];
-    var rgb=o.rgb||'42,75,208';
-
-    function size(){
-      var r=cv.getBoundingClientRect(); W=r.width; H=r.height; if(!W||!H) return;
-      dpr=Math.min(2,window.devicePixelRatio||1);
-      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
-      var small=W<700; gap=small?(o.gapS||o.gap):o.gap; len=small?(o.lenS||o.len):o.len;
-      cols=Math.ceil(W/gap)+1; rows=Math.ceil(H/gap)+1;
-      var c=o.center(W,H); cx=c[0]; cy=c[1]; maxR=o.maxR?o.maxR(W,H):Math.hypot(W,H)*.7;
-      draw();
-    }
-    function ripple(x,y,s){ rip.push({x:x,y:y,t0:t,s:s}); if(rip.length>6) rip.shift(); }
-    function draw(){
-      ctx.clearRect(0,0,W,H);
-      var B=[[],[],[],[],[]], X=[], lam=o.lambda, sp=o.speed;
-      // ripples: expand, fade
-      for(var k=rip.length-1;k>=0;k--){ var q=rip[k]; q.R=(t-q.t0)*560; q.a=q.s*Math.exp(-(t-q.t0)*1.35); if(q.a<.02) rip.splice(k,1); }
-      for(var j=0;j<rows;j++){
-        for(var i=0;i<cols;i++){
-          var x=i*gap+(j&1?gap*.5:0), y=j*gap, dx=x-cx, dy=y-cy, r=Math.sqrt(dx*dx+dy*dy)+.001;
-          var vx=-dy/r, vy=dx/r, glow=0, pw=0;
-          if(P.s>.01){ var px=x-P.x, py=y-P.y, pd=Math.sqrt(px*px+py*py)+1; pw=Math.exp(-pd/(o.reach||150))*P.s; vx+=-py/pd*pw*2.6; vy+=px/pd*pw*2.6; }
-          for(var m=0;m<rip.length;m++){ var rp=rip[m], rx=x-rp.x, ry=y-rp.y, rd=Math.sqrt(rx*rx+ry*ry)+1, u=rd-rp.R, env=Math.exp(-(u*u)/2312)*rp.a; vx+=rx/rd*env*2.8; vy+=ry/rd*env*2.8; glow+=env; }
-          if(order>.001){ var n=hash(i,j)*TAU+t*.4*(hash(j,i)-.5); vx+=Math.cos(n)*order*2.8; vy+=Math.sin(n)*order*2.8; }
-          var ang=Math.atan2(vy,vx);
-          var ph=r/lam*TAU-t*sp, ring=.5+.5*Math.cos(ph); ring*=ring;
-          var fall=1-Math.min(1,r/maxR); fall=Math.pow(fall,o.fallPow||.55);
-          var a=(o.base+ring*o.ring)*fall+glow*.75+pw*.5;
-          if(a<.045) continue;
-          var L=len*(.72+.55*ring+.7*glow+.5*pw), ca=Math.cos(ang)*L*.5, sa=Math.sin(ang)*L*.5;
-          var b=Math.min(4,Math.floor(a*5)); B[b].push(x-ca,y-sa,x+ca,y+sa);
-          if(order>.3&&hash(i+7,j+3)<order*.06) X.push(x,y,hash(i,j+9)*TAU);
-        }
-      }
-      ctx.lineCap='round';
-      for(var bi=0;bi<5;bi++){ var S=B[bi]; if(!S.length) continue; ctx.strokeStyle='rgba('+rgb+','+((.16+bi*.18)*.78).toFixed(2)+')'; ctx.lineWidth=1+bi*.14; ctx.beginPath(); for(var s=0;s<S.length;s+=4){ ctx.moveTo(S[s],S[s+1]); ctx.lineTo(S[s+2],S[s+3]); } ctx.stroke(); }
-      if(X.length){ ctx.strokeStyle='rgba(11,14,20,.6)'; ctx.lineWidth=1.4; ctx.beginPath(); for(var z=0;z<X.length;z+=3){ var a2=X[z+2], l2=4.5; ctx.moveTo(X[z]-Math.cos(a2)*l2,X[z+1]-Math.sin(a2)*l2); ctx.lineTo(X[z]+Math.cos(a2)*l2,X[z+1]+Math.sin(a2)*l2); } ctx.stroke(); }
-    }
-    function loop(ts){
-      raf=0; if(!prev) prev=ts; var dt=Math.min(.05,(ts-prev)/1000); prev=ts; t+=dt;
-      P.s+=(P.target-P.s)*.1; order+=(orderT-order)*.09;
-      if(t>nextAmbient){ ripple(cx,cy,o.ambient||.5); nextAmbient=t+8; }
-      draw(); if(visible&&!document.hidden) raf=requestAnimationFrame(loop); else prev=0;
-    }
-    function start(){ if(!raf&&!reduce&&visible&&!document.hidden){ prev=0; raf=requestAnimationFrame(loop); } }
-    function local(e){ var r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
-    size(); window.addEventListener('resize',size);
-    if(!reduce){
-      host.addEventListener('pointermove',function(e){ var p=local(e); P.x=p.x; P.y=p.y; P.target=1; },{passive:true});
-      host.addEventListener('pointerleave',function(){ P.target=0; },{passive:true});
-      host.addEventListener('pointerdown',function(e){ var p=local(e); P.x=p.x; P.y=p.y; P.target=1; ripple(p.x,p.y,1); },{passive:true});
-      host.addEventListener('pointerup',function(e){ if(e.pointerType!=='mouse') setTimeout(function(){ P.target=0; },500); },{passive:true});
-      if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible) start(); },{threshold:0}).observe(host); }
-      document.addEventListener('visibilitychange',function(){ if(!document.hidden) start(); });
-      setTimeout(function(){ ripple(cx,cy,.9); },500);
-      start();
-    }
-    return { setOrder:function(v){ orderT=v; if(reduce){ order=v; draw(); } }, draw:draw };
-  }
-
-  var hero=document.getElementById('heroField');
-  if(hero) Field(hero,{host:hero.parentElement,gap:22,gapS:20,len:11,lenS:9,base:.12,ring:.62,lambda:84,speed:1.15,
-    center:function(W,H){ return W<960?[W*.62,H*.28]:[W*.74,H*.46]; }, maxR:function(W,H){ return Math.hypot(W,H)*.62; }, ambient:.55});
-  var cta=document.getElementById('ctaField');
-  if(cta) Field(cta,{host:cta.parentElement,gap:22,gapS:20,len:11,lenS:9,base:.1,ring:.55,lambda:84,speed:1.1,
-    center:function(W,H){ return W<960?[W*.5,H*.3]:[W*.8,H*.5]; }, maxR:function(W,H){ return Math.hypot(W,H)*.55; }});
-  var ph=document.getElementById('pField');
-  if(ph) Field(ph,{host:ph.parentElement,gap:24,gapS:22,len:11,lenS:9,base:.1,ring:.5,lambda:84,speed:1.1,
-    center:function(W,H){ return W<960?[W*.6,H*.3]:[W*.8,H*.5]; }, maxR:function(W,H){ return Math.hypot(W,H)*.5; }});
-
-  // lab <-> floor: drag to scramble the field
-  var wf=document.getElementById('whyField');
-  if(wf){
-    var box=wf.parentElement;
-    var fw=Field(wf,{host:box,gap:20,gapS:17,len:10,lenS:8,base:.3,ring:.8,lambda:62,speed:1,reach:130,fallPow:.8,rgb:'255,255,255',
-      center:function(W,H){ return [W/2,H/2]; }, maxR:function(W,H){ return Math.min(W,H)*.5; }, ambient:.6});
-    var dial=document.getElementById('dial'), st=document.getElementById('dialState');
-    function upd(){ var v=+dial.value/100, e=v*v*(3-2*v); fw.setOrder(e);
-      st.textContent=v<.5?'Near field · tested in the lab':'Far field · deployed on the floor'; }
-    dial.addEventListener('input',upd); upd();
-  }
-})();
-</script>
-<script>/* ---- release check (simulated against past corrections) ---- */
-(function(){
-  var out=document.getElementById('rc-out'); if(!out) return;
-  var btns=[].slice.call(document.querySelectorAll('[data-rc]'));
-  var empty=out.querySelector('.rc-empty'), run=out.querySelector('.rc-run'), res=out.querySelector('.rc-res'), timer=null;
-  var R={
-    safe:{cls:'ok',html:'<b>Release approved</b>This change preserves every past correction. No past correction would return.<ul><li>17 of 17 past corrections hold</li><li>No previously corrected output reintroduced</li></ul>'},
-    risky:{cls:'bad',html:'<b>Release blocked</b>This change would reintroduce errors that were already corrected.<ul><li>Required disclosure line omitted</li><li>Source attribution dropped</li><li>3 of 17 past corrections would recur</li></ul>'}
-  };
-  btns.forEach(function(b){ b.addEventListener('click',function(){
-    var k=b.getAttribute('data-rc'); clearTimeout(timer);
-    btns.forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
-    empty.hidden=true; res.hidden=true; out.className='rc-out'; run.hidden=false;
-    timer=setTimeout(function(){ run.hidden=true; res.innerHTML=R[k].html; res.className='rc-res '+R[k].cls; res.hidden=false; out.className='rc-out '+R[k].cls; },700);
-  }); });
-})();
-
-</script>
-<script src="assets/popup.js"></script>
+<footer><div class="wrap"><span>© 2026 Farfield · San Francisco</span><span class="fl"><a href="index.html">Home</a><a href="product.html">Product</a><a href="team.html">Team</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></span><span>Examples use sample data from a synthetic company.</span></div></footer>
+<script src="assets/farfield.js"></script>
 </body>
 </html>
