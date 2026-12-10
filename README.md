@@ -1,7 +1,9 @@
 # Farfield website
 
-Five pages, one per menu item, all sharing `assets/farfield.css` and `assets/farfield.js`:
-- `index.html`: home (hero, problem, what we provide, a short how it works, why this is urgent)
+Five pages, one per menu item. The product, team, careers and contact pages share `assets/farfield.css` and `assets/farfield.js`:
+- `index.html`: home (hero with the logo strip, problem, what we provide, how it works, why this is urgent, pilot cohort).
+  It uses the November 8 layout, so its styles and scripts are inside the file rather than in `assets`: dark and light
+  sections alternate, section labels are numbered, and the how it works steps stay pinned while their figures change on scroll.
 - `product.html`: the platform (pick an app to see what Farfield records), the full how it works timeline, and security and access
 - `team.html`: why we started Farfield, the founders, and a link to careers
 - `careers.html`: the talent network form
