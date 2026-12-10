@@ -229,6 +229,12 @@ footer .fl{display:flex;gap:18px} footer a{text-decoration:none} footer a:hover{
 .band .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
 .band h2{color:#fff;margin:0;max-width:22em} .band .label{color:#9AA1AB} .band .lnk{color:#AFC1FF}
 section.band+footer{border-top:0}
+.band.hp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.band.hp h2{margin-bottom:16px} .band.hp .clead{font-size:18px;color:var(--night-text);margin:0;max-width:44ch}
+.hpts{list-style:none;margin:0 0 30px;padding:0} .hpts li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #3A404A;align-items:baseline} .hpts li:last-child{border-bottom:1px solid #3A404A}
+.hpts b{font:400 21px var(--serif);color:#fff} .hpts span{color:var(--night-text)}
+@media (max-width:980px){.band.hp .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.hpts li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .chat.full{padding-top:clamp(96px,11vw,150px);padding-bottom:clamp(96px,11vw,150px)}
 .chat .ch1{font:400 clamp(40px,5vw,72px)/1.06 var(--serif);letter-spacing:-.015em;color:#fff;margin:0 0 18px;max-width:18em}
 .contactmore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
