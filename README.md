@@ -1,24 +1,32 @@
 # Farfield website
 
-Three pages: `index.html` (home), `product.html`, and `team.html` (Careers).
-Everything the pages need is inside the files, apart from the favicon and share image in `assets`.
+Five pages, one per menu item, all sharing `assets/farfield.css` and `assets/farfield.js`:
+- `index.html`: home (hero, problem, what we provide, a short how it works, why this is urgent)
+- `product.html`: the platform (pick an app to see what Farfield records), the full how it works timeline, and security and access
+- `team.html`: why we started Farfield, the founders, and a link to careers
+- `careers.html`: the talent network form
+- `contact.html`: the pilot cohort and contact details
+
+The logo goes home. Examples use sample data from a synthetic research team.
 
 ## Update the live site
-1. In your GitHub repo, click Add file > Upload files.
-2. Drag in `index.html`, `product.html`, `team.html`, and the `assets` folder. Leave `CNAME` alone.
-3. Commit. Wait a minute, then hard refresh withfarfield.com (Cmd+Shift+R).
-4. Optional clean-up: in the repo's `assets` folder, the old photos, fonts, and screenshots are no longer used and can be deleted.
+Commit the five HTML files and the `assets` folder to `main`. Wait a minute, then hard refresh withfarfield.com (Cmd+Shift+R).
+`assets/poc.css` and `assets/beige.css` belonged to the old pages and are no longer used.
 
 ## Look and feel
-- Backgrounds: ink (#06080C), electric blue (#2A50E6), and chalk (#EDEFF4). Change them in the `:root` block at the top of the CSS.
-- Fonts: titles in Newsreader, body in Inter, small labels in IBM Plex Mono, all loaded from Google Fonts.
-- The field of marks in the hero and the closing band is drawn in the page script. It bends around the pointer, ripples on click,
-  pauses off screen, and is switched off for visitors who ask their device to reduce motion.
+The site matches the Farfield walkthroughs (farfield-demo.vercel.app). The look is set in `assets/farfield.css`.
+- Colours: warm off-white page (#F7F7F4), near-black text (#0E1116), grey secondary text (#5A606A), hairline rules (#DDDDD6),
+  one blue for links (#2447D6), and red for corrections (#B3261E). Change them in the `:root` block at the top of `assets/farfield.css`.
+- Type: headings in Newsreader, everything else in Inter, served from `assets/fonts` (licences in `assets/fonts/LICENSES.txt`).
+  Labels are small and in sentence case.
+- Panels that show the product are white with a thin border; plain text sits on the page, separated by thin rules.
+- The field of marks in the dark sections is drawn in `assets/farfield.js`. It bends around the pointer, ripples on click, pauses off screen,
+  and is switched off for visitors who ask their device to reduce motion.
 
 ## Booking
-Every "Book a demo" button opens your Google Calendar booking page in a new tab.
-To change it, search for `calendar.app.google` in the three HTML files.
+"Apply for the pilot" in the menu opens `contact.html`. "Apply to join the cohort" on that page opens your Google Calendar
+booking page in a new tab. To change it, search for `calendar.app.google` in `contact.html`.
 
 ## The Careers form
-Submissions go nowhere until you connect a form. In `team.html`, find `JOIN_ENDPOINT` near the bottom and paste your form URL
-(see farfield-form-script.gs for the free Google Sheets setup). Until then, the form opens an email to hello@withfarfield.com.
+Submissions go nowhere until you connect a form. In `assets/farfield.js`, find `JOIN_ENDPOINT` near the bottom and paste your form URL
+(see farfield-form-script.gs for the free Google Sheets setup). Until then, the form opens an email to contact@withfarfield.com.
