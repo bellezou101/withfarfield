@@ -1,0 +1,78 @@
+/* =====================================================================
+   withfarfield.com in the look of the Farfield walkthroughs (2026-12)
+   Loaded last on every page. Appearance only: colours, type, rules,
+   labels, corners and buttons. Content, layout order and motion are
+   unchanged.
+   ===================================================================== */
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/Inter-Regular.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/Inter-Medium.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/Inter-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:300 400;font-display:swap;src:url(fonts/Newsreader-Regular.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:300 400;font-display:swap;src:url(fonts/Newsreader-Italic.woff2) format("woff2")}
+
+/* the walkthroughs' palette: warm off-white, near-black ink, one blue for links, redline red */
+:root{
+  --bg:#F7F7F4; --card:#FFFFFF; --lav:#FFFFFF; --row:#F1F0EB; --white:#FFFFFF;
+  --ink:#0E1116; --text:#2B2F36; --muted:#5A606A; --text-d:#2B2F36; --muted-d:#5A606A;
+  --chalk:#F7F7F4; --chalk-2:#F7F7F4; --line:#DDDDD6; --line-d:#DDDDD6; --line-d2:#CFCEC6;
+  --blue:#2447D6; --blue-lt:#2447D6; --blue-deep:#2447D6;
+  --red:#B3261E; --red-l:#B3261E; --red-bg:#F8E7E4;
+  /* labels use the body font, not a monospace */
+  --mono:var(--sans);
+}
+html,body{background:var(--bg)}
+body{color:var(--text)}
+.nav{background:rgba(247,247,244,.92);border-bottom:1px solid var(--line)}
+
+/* headings: one serif at one weight, sized like the walkthroughs rather than poster-size */
+h1,h2,h3,.hero h1,.p-hero h1{font-weight:400;font-family:var(--serif)}
+.hero h1,.p-hero h1,h1{font-size:clamp(40px,4.8vw,64px);line-height:1.05;letter-spacing:-.015em}
+h2{font-size:clamp(30px,3.4vw,46px);line-height:1.08;letter-spacing:-.01em}
+.hero h1 em,.p-hero h1 em,h1 em,h2 em{font-style:normal;color:inherit}
+
+/* section labels: small, sentence case, no trailing line */
+.label,.lbl,.mono{font-family:var(--sans);font-size:13.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.label::after{display:none}
+.label b,.lbl b{color:var(--muted);font-weight:400}
+
+/* sections divided by hairlines, not heavy black rules */
+main > section + section,.sec+.sec,.hero+.sec,.p-hero+.sec,footer{border-top:1px solid var(--line)!important}
+
+/* panels that show the product (figures, problem cards, the form): white, hairline border, square corners,
+   like the product screens in the walkthroughs */
+.plate,.pp-stage .plate,.dark .pp-stage .plate,.vis .plate,.pc,.jcard{background:var(--card);border-color:var(--line);border-radius:2px;box-shadow:none}
+/* plain text blocks sit on the page, separated by a thin rule, with no box around them */
+.hc,.role,.whyus>div{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0;box-shadow:none}
+.plate::before,.plate::after,.jcard::before,.jcard::after{font-family:var(--sans);letter-spacing:0;text-transform:none}
+.tags span,.tag,.edit-chip,.pc .tag,.stamp{font-family:var(--sans);letter-spacing:0;text-transform:none;border-radius:2px}
+
+/* buttons: one solid button style; secondary buttons read as links */
+.btn{border-radius:2px;font-weight:500;letter-spacing:0}
+.btn svg,.btn .arr{display:none}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--blue);padding-left:0;padding-right:0}
+.btn.ghost:hover{background:transparent;border-color:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+/* the left-margin section ticks go; the nav already links each section */
+.rail{display:none!important}
+
+/* logos: dark grey, like the walkthroughs */
+.hero-bar .logos img{filter:brightness(0);opacity:.6}
+
+/* hero: sized to its content, so the paragraph sits under the headline rather than at the bottom of the screen */
+#top .hero-in{min-height:auto;padding-top:clamp(96px,9vw,128px);padding-bottom:0}
+#top .hero-in .lead{margin-top:24px}
+.p-hero .wrap,.p-hero .hero-in{min-height:auto}
+
+/* the "Built by the teams from" line: small, sentence case, like every other label */
+.hero-bar,.hero-bar .by>span{font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+
+/* figure panels: sentence-case headers and labels, like the walkthroughs */
+.plate-head,.plate-head .fg,.plate-head .sd,.plate .lbl,.lbl,.stamp,.chart-head span,.tr.h,.ring-caps b,.hp-top em,.pc-cap .n,.g-cap{font-family:var(--sans);letter-spacing:0;text-transform:none}
+.plate-head .sd{border-radius:2px}
+
+/* numbers on cards and steps: quiet grey, so the headings carry the emphasis */
+.hc .n,.step .num,.vrow .n,.role .k,.pcap .n{color:var(--muted)}
+.hc::before{background:var(--line)}
+
+/* "Why we started Farfield": the heading and its points scroll with the page instead of staying pinned */
+.team-l,.team-grid h2{position:static}
